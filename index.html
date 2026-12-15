@@ -1,243 +1,1388 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#17191d">
-<title>PROMPT ARCHIVE</title>
-<style>
-:root{--bg:#101216;--panel:#191d23;--panel2:#20252d;--line:#303742;--text:#edf0f4;--muted:#929ba8;--accent:#a9c8ff;--accent2:#789fe0;--danger:#e58c8c;--good:#8fd0ae;--radius:15px}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}button,input,textarea,select{font:inherit}button{cursor:pointer}
-.app{min-height:100vh}.top{height:66px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 24px;background:#14171c;position:sticky;top:0;z-index:5}.brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:.12em}.mark{width:30px;height:30px;border:1px solid #789fe0;border-radius:9px;display:grid;place-items:center;color:var(--accent);font-size:16px}.topright{display:flex;gap:10px;align-items:center}.status{font-size:11px;color:var(--good);border:1px solid #355746;padding:5px 9px;border-radius:20px}
-.layout{display:grid;grid-template-columns:230px minmax(0,1fr);max-width:1600px;margin:auto}.side{border-right:1px solid var(--line);min-height:calc(100vh - 66px);padding:22px 14px;position:sticky;top:66px;height:calc(100vh - 66px)}.navlabel{color:#66717f;font-size:10px;letter-spacing:.16em;padding:12px 12px 7px}.nav button{display:flex;width:100%;align-items:center;gap:12px;padding:11px 12px;border:0;background:none;color:#aab2bd;text-align:left;border-radius:10px;margin:2px 0}.nav button.active,.nav button:hover{background:#252d39;color:white}.nav .ico{width:20px;text-align:center;color:var(--accent)}.sidebottom{position:absolute;bottom:18px;left:14px;right:14px;padding:13px;border:1px solid var(--line);border-radius:12px;color:var(--muted);font-size:11px}
-main{padding:28px 32px 60px;min-width:0}.pagehead{display:flex;justify-content:space-between;align-items:flex-start;gap:15px;margin-bottom:24px}.eyebrow{font-size:10px;letter-spacing:.18em;color:var(--accent);font-weight:700}.pagehead h1{font-size:27px;margin:4px 0 3px;letter-spacing:-.03em}.sub{color:var(--muted);font-size:12px}.actions{display:flex;gap:8px;flex-wrap:wrap}
-.btn{border:1px solid var(--line);background:var(--panel2);color:var(--text);padding:9px 13px;border-radius:9px;font-size:12px}.btn:hover{border-color:#7186a6}.btn.primary{background:#b7d0fa;color:#101722;border-color:#b7d0fa;font-weight:700}.btn.ghost{background:transparent}.btn.danger{color:#ffaaaa;border-color:#704747}.btn.small{padding:6px 9px;font-size:11px}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:23px}.stat,.card,.panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius)}.stat{padding:16px 18px}.stat .num{font-size:27px;font-weight:700;letter-spacing:-.04em}.stat .lbl{font-size:11px;color:var(--muted)}
-.toolbar{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:16px}.field,select,textarea{width:100%;background:#11151a;border:1px solid #343c47;border-radius:9px;color:var(--text);padding:10px 11px;outline:none}.field:focus,textarea:focus,select:focus{border-color:#789fe0}.search{flex:1;min-width:200px;position:relative}.toolbar select{width:auto;min-width:130px}.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}.prompt-card{overflow:hidden;cursor:pointer;transition:.15s}.prompt-card:hover{border-color:#657b9c;transform:translateY(-1px)}.thumb{height:145px;background:#252b34;display:flex;align-items:center;justify-content:center;overflow:hidden;color:#788493;font-size:30px}.thumb img{width:100%;height:100%;object-fit:cover}.pbody{padding:14px}.pmeta{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-bottom:8px}.pill{font-size:9px;padding:3px 7px;border-radius:20px;background:#2c3542;color:#c7d8f4}.pill.master{background:#344c70;color:#d7e6ff}.pill.video{background:#463c5b;color:#d9c9ff}.pill.favorite{color:#f4cf83;background:#51452b}.pbody h3{font-size:14px;margin:0 0 6px}.pbody p{font-size:11px;color:var(--muted);margin:0;min-height:34px}.pfoot{border-top:1px solid var(--line);margin-top:12px;padding-top:10px;display:flex;justify-content:space-between;color:#85909d;font-size:10px}
-.empty{border:1px dashed #3b4552;border-radius:14px;padding:55px 20px;text-align:center;color:var(--muted)}.empty .big{font-size:30px;margin-bottom:10px}.empty h3{color:var(--text);margin:0 0 5px}
-.editor{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:16px}.panel{padding:18px;margin-bottom:14px}.panel h3{font-size:12px;letter-spacing:.04em;margin:0 0 14px}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.formrow{margin-bottom:13px}.formrow label{display:block;color:#aab3bf;font-size:11px;margin-bottom:6px}.formrow textarea{min-height:160px;resize:vertical;line-height:1.6}.formrow textarea.short{min-height:86px}.hint{font-size:10px;color:#77818e;margin-top:5px}.chips{display:flex;gap:6px;flex-wrap:wrap}.chip{background:#28313c;border:1px solid #3b4654;color:#c4cedb;padding:4px 8px;border-radius:20px;font-size:10px}.taginput{display:flex;gap:7px}.taginput input{flex:1}.assetgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.asset{border:1px solid var(--line);border-radius:9px;overflow:hidden;background:#12161b;padding:10px}.asset .assetname{font-size:11px;font-weight:600;overflow-wrap:anywhere;margin-bottom:4px}.asset .assetmeta{font-size:10px;color:var(--muted);margin-bottom:8px}.asset .assetfile{font-size:10px;color:var(--muted);overflow-wrap:anywhere;margin-bottom:8px}.asset .formrow{margin-bottom:8px}.asset .formrow label{font-size:10px}.asset textarea{min-height:58px;resize:vertical}.asset .assetactions{display:flex;gap:6px;align-items:center;margin-top:8px}.asset .assetactions select{flex:1;padding:6px;font-size:10px}.dropzone{border:1px dashed #536174;border-radius:10px;padding:17px;text-align:center;color:#9da8b7;font-size:11px}.dropzone.drag{border-color:var(--accent);background:#202b3a}.sideinfo{font-size:11px;color:var(--muted)}.sideinfo strong{color:var(--text)}.tree{display:flex;flex-direction:column;gap:8px}.treeitem{border:1px solid var(--line);background:var(--panel);padding:12px 14px;border-radius:10px;display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}.treeitem.child{margin-left:26px;border-left:3px solid #6687bb}.treeitem .tname{font-weight:600}.treeitem .tmeta{font-size:10px;color:var(--muted)}.detailtext{white-space:pre-wrap;overflow-wrap:anywhere;background:#11151a;border:1px solid var(--line);padding:13px;border-radius:9px;font-size:12px;max-height:360px;overflow:auto}.modalback{position:fixed;inset:0;background:#000a;z-index:20;display:none;align-items:center;justify-content:center;padding:16px}.modalback.show{display:flex}.modal{width:min(760px,100%);max-height:90vh;overflow:auto;background:#1a1f26;border:1px solid #46505d;border-radius:16px;padding:22px}.modalhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}.modalhead h2{margin:0;font-size:18px}.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#d7e6ff;color:#172233;padding:10px 16px;border-radius:10px;font-size:12px;z-index:40;display:none;box-shadow:0 8px 30px #0007}.toast.show{display:block}.hidden{display:none!important}.muted{color:var(--muted)}.rowbetween{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.divider{height:1px;background:var(--line);margin:14px 0}.notice{border:1px solid #655637;background:#302a1d;color:#e6d5a9;border-radius:10px;padding:11px 13px;font-size:11px;margin-bottom:17px}
-.detailwrap{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:16px}
-.breadcrumb{font-size:11px;color:var(--muted);margin-bottom:14px}.breadcrumb a{color:var(--accent);cursor:pointer;text-decoration:none}.breadcrumb a:hover{text-decoration:underline}
-.sectiontitle{display:flex;align-items:center;gap:8px;font-size:12px;letter-spacing:.04em;margin:0 0 12px}.sectiontitle .cnt{font-size:10px;color:var(--muted);font-weight:400}
-.derivetree{display:flex;flex-direction:column;gap:7px}.dnode{border:1px solid var(--line);background:#11151a;border-radius:9px;padding:9px 12px;display:flex;justify-content:space-between;align-items:center;gap:10px;cursor:pointer;flex-wrap:wrap}.dnode:hover{border-color:#657b9c}.dnode .dtitle{font-weight:600;font-size:12.5px}.dnode .ddesc{font-size:10.5px;color:var(--muted);margin-top:2px;max-width:420px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.dnode .dmeta{display:flex;gap:6px;align-items:center;flex-shrink:0}
-.simlist{display:flex;flex-direction:column;gap:9px}.simcard{border:1px solid var(--line);background:#11151a;border-radius:11px;padding:12px 13px}.simcard .simtop{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;cursor:pointer}.simcard .simtitle{font-weight:600;font-size:13px}.simcard .simdesc{font-size:11px;color:var(--muted);margin-top:4px}.simscore{font-size:9.5px;background:#2c3542;color:#c7d8f4;padding:3px 8px;border-radius:20px;white-space:nowrap}.simbtns{display:flex;gap:6px;margin-top:9px}
-.pillcat{font-size:9px;padding:3px 7px;border-radius:20px;background:#223047;color:#a9c8ff}
-@media(max-width:950px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.editor{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}.detailwrap{grid-template-columns:1fr}}
-@media(max-width:680px){.top{padding:0 14px;height:58px}.brand{font-size:12px}.status{display:none}.layout{display:block}.side{position:sticky;top:58px;z-index:4;height:auto;min-height:0;padding:6px 8px;border-right:0;border-bottom:1px solid var(--line);background:#14171c;overflow:auto}.nav{display:flex;gap:4px;white-space:nowrap}.navlabel,.sidebottom{display:none}.nav button{width:auto;padding:8px 10px;font-size:11px}.nav .ico{width:auto}main{padding:20px 13px 45px}.pagehead h1{font-size:22px}.pagehead{align-items:center}.stats{gap:8px}.stat{padding:12px}.stat .num{font-size:23px}.cards{grid-template-columns:1fr 1fr;gap:8px}.thumb{height:105px}.pbody{padding:10px}.pbody h3{font-size:12px}.pbody p{font-size:10px}.pfoot{font-size:9px}.formgrid{grid-template-columns:1fr}.assetgrid{grid-template-columns:1fr}.toolbar select{flex:1}.actions .btn{padding:8px 9px}.panel{padding:13px}.dnode .ddesc{max-width:180px}.treeitem.child{margin-left:14px}}
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#17191d">
+    <title>PROMPT ARCHIVE</title>
+    <style>
+    :root {
+        --bg: #101216;
+        --panel: #191d23;
+        --panel2: #20252d;
+        --line: #303742;
+        --text: #edf0f4;
+        --muted: #929ba8;
+        --accent: #a9c8ff;
+        --accent2: #789fe0;
+        --danger: #e58c8c;
+        --good: #8fd0ae;
+        --radius: 15px
+    }
+
+    * {
+        box-sizing:border-box
+    }
+
+    body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font: 14px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif
+    }
+
+    button, input, textarea, select {
+        font:inherit
+    }
+
+    button {
+        cursor: pointer
+    }
+
+    .app {
+        min-height:100vh
+    }
+
+    .top {
+        height: 66px;
+        border-bottom: 1px solid var(--line);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 24px;
+        background: #14171c;
+        position: sticky;
+        top: 0;
+        z-index:5
+    }
+
+    .brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-weight: 800;
+        letter-spacing:.12em
+    }
+
+    .mark {
+        width: 30px;
+        height: 30px;
+        border: 1px solid #789fe0;
+        border-radius: 9px;
+        display: grid;
+        place-items: center;
+        color: var(--accent);
+        font-size:16px
+    }
+
+    .topright {
+        display: flex;
+        gap: 10px;
+        align-items:center
+    }
+
+    .status {
+        font-size: 11px;
+        color: var(--good);
+        border: 1px solid #355746;
+        padding: 5px 9px;
+        border-radius: 20px
+    }
+
+    .layout {
+        display: grid;
+        grid-template-columns: 230px minmax(0, 1fr);
+        max-width: 1600px;
+        margin:auto
+    }
+
+    .side {
+        border-right: 1px solid var(--line);
+        min-height: calc(100vh - 66px);
+        padding: 22px 14px;
+        position: sticky;
+        top: 66px;
+        height:calc(100vh - 66px)
+    }
+
+    .navlabel {
+        color: #66717f;
+        font-size: 10px;
+        letter-spacing: .16em;
+        padding:12px 12px 7px
+    }
+
+    .nav button {
+        display: flex;
+        width: 100%;
+        align-items: center;
+        gap: 12px;
+        padding: 11px 12px;
+        border: 0;
+        background: none;
+        color: #aab2bd;
+        text-align: left;
+        border-radius: 10px;
+        margin:2px 0
+    }
+
+    .nav button.active, .nav button:hover {
+        background: #252d39;
+        color:white
+    }
+
+    .nav .ico {
+        width: 20px;
+        text-align: center;
+        color:var(--accent)
+    }
+
+    .sidebottom {
+        position: absolute;
+        bottom: 18px;
+        left: 14px;
+        right: 14px;
+        padding: 13px;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        color: var(--muted);
+        font-size: 11px
+    }
+
+    main {
+        padding: 28px 32px 60px;
+        min-width:0
+    }
+
+    .pagehead {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 15px;
+        margin-bottom:24px
+    }
+
+    .eyebrow {
+        font-size: 10px;
+        letter-spacing: .18em;
+        color: var(--accent);
+        font-weight:700
+    }
+
+    .pagehead h1 {
+        font-size: 27px;
+        margin: 4px 0 3px;
+        letter-spacing:-.03em
+    }
+
+    .sub {
+        color: var(--muted);
+        font-size:12px
+    }
+
+    .actions {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap
+    }
+
+    .btn {
+        border: 1px solid var(--line);
+        background: var(--panel2);
+        color: var(--text);
+        padding: 9px 13px;
+        border-radius: 9px;
+        font-size:12px
+    }
+
+    .btn:hover {
+        border-color:#7186a6
+    }
+
+    .btn.primary {
+        background: #b7d0fa;
+        color: #101722;
+        border-color: #b7d0fa;
+        font-weight:700
+    }
+
+    .btn.ghost {
+        background:transparent
+    }
+
+    .btn.danger {
+        color: #ffaaaa;
+        border-color:#704747
+    }
+
+    .btn.small {
+        padding: 6px 9px;
+        font-size: 11px
+    }
+
+    .stats {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 12px;
+        margin-bottom:23px
+    }
+
+    .stat, .card, .panel {
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius:var(--radius)
+    }
+
+    .stat {
+        padding:16px 18px
+    }
+
+    .stat .num {
+        font-size: 27px;
+        font-weight: 700;
+        letter-spacing:-.04em
+    }
+
+    .stat .lbl {
+        font-size: 11px;
+        color: var(--muted)
+    }
+
+    .toolbar {
+        display: flex;
+        gap: 9px;
+        flex-wrap: wrap;
+        margin-bottom:16px
+    }
+
+    .field, select, textarea {
+        width: 100%;
+        background: #11151a;
+        border: 1px solid #343c47;
+        border-radius: 9px;
+        color: var(--text);
+        padding: 10px 11px;
+        outline:none
+    }
+
+    .field:focus, textarea:focus, select:focus {
+        border-color:#789fe0
+    }
+
+    .search {
+        flex: 1;
+        min-width: 200px;
+        position:relative
+    }
+
+    .toolbar select {
+        width: auto;
+        min-width:130px
+    }
+
+    .cards {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap:13px
+    }
+
+    .prompt-card {
+        overflow: hidden;
+        cursor: pointer;
+        transition:.15s
+    }
+
+    .prompt-card:hover {
+        border-color: #657b9c;
+        transform:translateY(-1px)
+    }
+
+    .thumb {
+        height: 145px;
+        background: #252b34;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+        color: #788493;
+        font-size:30px
+    }
+
+    .thumb img {
+        width: 100%;
+        height: 100%;
+        object-fit:cover
+    }
+
+    .pbody {
+        padding:14px
+    }
+
+    .pmeta {
+        display: flex;
+        gap: 6px;
+        align-items: center;
+        flex-wrap: wrap;
+        margin-bottom:8px
+    }
+
+    .pill {
+        font-size: 9px;
+        padding: 3px 7px;
+        border-radius: 20px;
+        background: #2c3542;
+        color:#c7d8f4
+    }
+
+    .pill.master {
+        background: #344c70;
+        color:#d7e6ff
+    }
+
+    .pill.video {
+        background: #463c5b;
+        color:#d9c9ff
+    }
+
+    .pill.favorite {
+        color: #f4cf83;
+        background:#51452b
+    }
+
+    .pbody h3 {
+        font-size: 14px;
+        margin:0 0 6px
+    }
+
+    .pbody p {
+        font-size: 11px;
+        color: var(--muted);
+        margin: 0;
+        min-height:34px
+    }
+
+    .pfoot {
+        border-top: 1px solid var(--line);
+        margin-top: 12px;
+        padding-top: 10px;
+        display: flex;
+        justify-content: space-between;
+        color: #85909d;
+        font-size: 10px
+    }
+
+    .empty {
+        border: 1px dashed #3b4552;
+        border-radius: 14px;
+        padding: 55px 20px;
+        text-align: center;
+        color:var(--muted)
+    }
+
+    .empty .big {
+        font-size: 30px;
+        margin-bottom:10px
+    }
+
+    .empty h3 {
+        color: var(--text);
+        margin: 0 0 5px
+    }
+
+    .editor {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 280px;
+        gap:16px
+    }
+
+    .panel {
+        padding: 18px;
+        margin-bottom:14px
+    }
+
+    .panel h3 {
+        font-size: 12px;
+        letter-spacing: .04em;
+        margin:0 0 14px
+    }
+
+    .formgrid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap:12px
+    }
+
+    .formrow {
+        margin-bottom:13px
+    }
+
+    .formrow label {
+        display: block;
+        color: #aab3bf;
+        font-size: 11px;
+        margin-bottom:6px
+    }
+
+    .formrow textarea {
+        min-height: 160px;
+        resize: vertical;
+        line-height:1.6
+    }
+
+    .formrow textarea.short {
+        min-height:86px
+    }
+
+    .hint {
+        font-size: 10px;
+        color: #77818e;
+        margin-top:5px
+    }
+
+    .chips {
+        display: flex;
+        gap: 6px;
+        flex-wrap:wrap
+    }
+
+    .chip {
+        background: #28313c;
+        border: 1px solid #3b4654;
+        color: #c4cedb;
+        padding: 4px 8px;
+        border-radius: 20px;
+        font-size:10px
+    }
+
+    .taginput {
+        display: flex;
+        gap:7px
+    }
+
+    .taginput input {
+        flex:1
+    }
+
+    .assetgrid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap:9px
+    }
+
+    .asset {
+        border: 1px solid var(--line);
+        border-radius: 9px;
+        overflow: hidden;
+        background: #12161b;
+        padding:10px
+    }
+
+    .asset .assetname {
+        font-size: 11px;
+        font-weight: 600;
+        overflow-wrap: anywhere;
+        margin-bottom:4px
+    }
+
+    .asset .assetmeta {
+        font-size: 10px;
+        color: var(--muted);
+        margin-bottom:8px
+    }
+
+    .asset .assetfile {
+        font-size: 10px;
+        color: var(--muted);
+        overflow-wrap: anywhere;
+        margin-bottom:8px
+    }
+
+    .asset .formrow {
+        margin-bottom:8px
+    }
+
+    .asset .formrow label {
+        font-size:10px
+    }
+
+    .asset textarea {
+        min-height: 58px;
+        resize:vertical
+    }
+
+    .asset .assetactions {
+        display: flex;
+        gap: 6px;
+        align-items: center;
+        margin-top:8px
+    }
+
+    .asset .assetactions select {
+        flex: 1;
+        padding: 6px;
+        font-size:10px
+    }
+
+    .dropzone {
+        border: 1px dashed #536174;
+        border-radius: 10px;
+        padding: 17px;
+        text-align: center;
+        color: #9da8b7;
+        font-size:11px
+    }
+
+    .dropzone.drag {
+        border-color: var(--accent);
+        background:#202b3a
+    }
+
+    .sideinfo {
+        font-size: 11px;
+        color:var(--muted)
+    }
+
+    .sideinfo strong {
+        color:var(--text)
+    }
+
+    .tree {
+        display: flex;
+        flex-direction: column;
+        gap:8px
+    }
+
+    .treeitem {
+        border: 1px solid var(--line);
+        background: var(--panel);
+        padding: 12px 14px;
+        border-radius: 10px;
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        align-items: center;
+        flex-wrap:wrap
+    }
+
+    .treeitem.child {
+        margin-left: 26px;
+        border-left:3px solid #6687bb
+    }
+
+    .treeitem .tname {
+        font-weight:600
+    }
+
+    .treeitem .tmeta {
+        font-size: 10px;
+        color:var(--muted)
+    }
+
+    .detailtext {
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+        background: #11151a;
+        border: 1px solid var(--line);
+        padding: 13px;
+        border-radius: 9px;
+        font-size: 12px;
+        max-height: 360px;
+        overflow:auto
+    }
+
+    .modalback {
+        position: fixed;
+        inset: 0;
+        background: #000a;
+        z-index: 20;
+        display: none;
+        align-items: center;
+        justify-content: center;
+        padding:16px
+    }
+
+    .modalback.show {
+        display:flex
+    }
+
+    .modal {
+        width: min(760px, 100%);
+        max-height: 90vh;
+        overflow: auto;
+        background: #1a1f26;
+        border: 1px solid #46505d;
+        border-radius: 16px;
+        padding:22px
+    }
+
+    .modalhead {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom:14px
+    }
+
+    .modalhead h2 {
+        margin: 0;
+        font-size:18px
+    }
+
+    .toast {
+        position: fixed;
+        bottom: 20px;
+        left: 50%;
+        transform: translateX(-50%);
+        background: #d7e6ff;
+        color: #172233;
+        padding: 10px 16px;
+        border-radius: 10px;
+        font-size: 12px;
+        z-index: 40;
+        display: none;
+        box-shadow:0 8px 30px #0007
+    }
+
+    .toast.show {
+        display:block
+    }
+
+    .hidden {
+        display:none !important
+    }
+
+    .muted {
+        color:var(--muted)
+    }
+
+    .rowbetween {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px;
+        flex-wrap:wrap
+    }
+
+    .divider {
+        height: 1px;
+        background: var(--line);
+        margin:14px 0
+    }
+
+    .notice {
+        border: 1px solid #655637;
+        background: #302a1d;
+        color: #e6d5a9;
+        border-radius: 10px;
+        padding: 11px 13px;
+        font-size: 11px;
+        margin-bottom: 17px
+    }
+
+    .detailwrap {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 300px;
+        gap: 16px
+    }
+
+    .breadcrumb {
+        font-size: 11px;
+        color: var(--muted);
+        margin-bottom:14px
+    }
+
+    .breadcrumb a {
+        color: var(--accent);
+        cursor: pointer;
+        text-decoration:none
+    }
+
+    .breadcrumb a:hover {
+        text-decoration: underline
+    }
+
+    .sectiontitle {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 12px;
+        letter-spacing: .04em;
+        margin:0 0 12px
+    }
+
+    .sectiontitle .cnt {
+        font-size: 10px;
+        color: var(--muted);
+        font-weight: 400
+    }
+
+    .derivetree {
+        display: flex;
+        flex-direction: column;
+        gap:7px
+    }
+
+    .dnode {
+        border: 1px solid var(--line);
+        background: #11151a;
+        border-radius: 9px;
+        padding: 9px 12px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px;
+        cursor: pointer;
+        flex-wrap:wrap
+    }
+
+    .dnode:hover {
+        border-color:#657b9c
+    }
+
+    .dnode .dtitle {
+        font-weight: 600;
+        font-size:12.5px
+    }
+
+    .dnode .ddesc {
+        font-size: 10.5px;
+        color: var(--muted);
+        margin-top: 2px;
+        max-width: 420px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space:nowrap
+    }
+
+    .dnode .dmeta {
+        display: flex;
+        gap: 6px;
+        align-items: center;
+        flex-shrink: 0
+    }
+
+    .simlist {
+        display: flex;
+        flex-direction: column;
+        gap:9px
+    }
+
+    .simcard {
+        border: 1px solid var(--line);
+        background: #11151a;
+        border-radius: 11px;
+        padding:12px 13px
+    }
+
+    .simcard .simtop {
+        display: flex;
+        justify-content: space-between;
+        gap: 10px;
+        align-items: flex-start;
+        cursor:pointer
+    }
+
+    .simcard .simtitle {
+        font-weight: 600;
+        font-size:13px
+    }
+
+    .simcard .simdesc {
+        font-size: 11px;
+        color: var(--muted);
+        margin-top:4px
+    }
+
+    .simscore {
+        font-size: 9.5px;
+        background: #2c3542;
+        color: #c7d8f4;
+        padding: 3px 8px;
+        border-radius: 20px;
+        white-space:nowrap
+    }
+
+    .simbtns {
+        display: flex;
+        gap: 6px;
+        margin-top: 9px
+    }
+
+    .pillcat {
+        font-size: 9px;
+        padding: 3px 7px;
+        border-radius: 20px;
+        background: #223047;
+        color: #a9c8ff
+    }
+
+    @media (max-width: 950px) {
+        .cards {
+            grid-template-columns:repeat(2, minmax(0, 1fr))
+        }
+
+        .editor {
+            grid-template-columns:1fr
+        }
+
+        .stats {
+            grid-template-columns:repeat(2, 1fr)
+        }
+
+        .detailwrap {
+            grid-template-columns: 1fr
+        }
+    }
+
+    @media (max-width: 680px) {
+        .top {
+            padding: 0 14px;
+            height:58px
+        }
+
+        .brand {
+            font-size:12px
+        }
+
+        .status {
+            display:none
+        }
+
+        .layout {
+            display:block
+        }
+
+        .side {
+            position: sticky;
+            top: 58px;
+            z-index: 4;
+            height: auto;
+            min-height: 0;
+            padding: 6px 8px;
+            border-right: 0;
+            border-bottom: 1px solid var(--line);
+            background: #14171c;
+            overflow:auto
+        }
+
+        .nav {
+            display: flex;
+            gap: 4px;
+            white-space:nowrap
+        }
+
+        .navlabel, .sidebottom {
+            display:none
+        }
+
+        .nav button {
+            width: auto;
+            padding: 8px 10px;
+            font-size:11px
+        }
+
+        .nav .ico {
+            width:auto
+        }
+
+        main {
+            padding:20px 13px 45px
+        }
+
+        .pagehead h1 {
+            font-size:22px
+        }
+
+        .pagehead {
+            align-items:center
+        }
+
+        .stats {
+            gap:8px
+        }
+
+        .stat {
+            padding:12px
+        }
+
+        .stat .num {
+            font-size:23px
+        }
+
+        .cards {
+            grid-template-columns: 1fr 1fr;
+            gap:8px
+        }
+
+        .thumb {
+            height:105px
+        }
+
+        .pbody {
+            padding:10px
+        }
+
+        .pbody h3 {
+            font-size:12px
+        }
+
+        .pbody p {
+            font-size:10px
+        }
+
+        .pfoot {
+            font-size:9px
+        }
+
+        .formgrid {
+            grid-template-columns:1fr
+        }
+
+        .assetgrid {
+            grid-template-columns:1fr
+        }
+
+        .toolbar select {
+            flex:1
+        }
+
+        .actions .btn {
+            padding:8px 9px
+        }
+
+        .panel {
+            padding:13px
+        }
+
+        .dnode .ddesc {
+            max-width:180px
+        }
+
+        .treeitem.child {
+            margin-left: 14px
+        }
+    }
+    </style>
 </head>
 <body>
-<div class="app">
-<header class="top"><div class="brand"><div class="mark">P</div><span>PROMPT ARCHIVE</span></div><div class="topright"><span class="status">● LOCAL STORAGE ONLY</span><button class="btn small" onclick="showPage('data')">データ管理</button></div></header>
-<div class="layout">
-<aside class="side"><div class="navlabel">WORKSPACE</div><nav class="nav">
-<button data-page="home" class="active" onclick="showPage('home')"><span class="ico">⌂</span>ダッシュボード</button>
-<button data-page="library" onclick="showPage('library')"><span class="ico">▤</span>プロンプト一覧</button>
-<button data-page="tree" onclick="showPage('tree')"><span class="ico">⑂</span>派生系統図</button>
-<button data-page="favorites" onclick="showPage('favorites')"><span class="ico">☆</span>お気に入り</button>
-<button data-page="data" onclick="showPage('data')"><span class="ico">▣</span>データ管理</button>
-</nav><div class="sidebottom">独立データベース<br><strong>PROMPT_ARCHIVE_DB_V1</strong><br><span id="dbstatus">接続確認中…</span></div></aside>
-<main id="main"></main>
-</div></div>
-<div class="modalback" id="modalback" onclick="if(event.target===this)closeModal()"><div class="modal" id="modal"></div></div>
-<div class="toast" id="toast"></div>
-<script>
-'use strict';
-const DB_NAME='PROMPT_ARCHIVE_DB_V1';
-const DB_VERSION=1;
-const STORE='prompts';
-let db=null, prompts=[], currentPage='home', editingId=null, draftAssets=[], draftTags=[], selectedParent='';
-let detailId=null;
-const $=s=>document.querySelector(s);
-const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const uid=()=>Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,8);
-const dateText=t=>t?new Date(t).toLocaleDateString('ja-JP'):'—';
+    <div class="app">
+        <header class="top">
+            <div class="brand">
+                <div class="mark">P</div>
+                <span>PROMPT ARCHIVE</span>
+            </div>
+            <div class="topright">
+                <span class="status">● LOCAL STORAGE ONLY</span>
+                <button class="btn small" onclick="showPage('data')">データ管理</button>
+            </div>
+        </header>
+        <div class="layout">
+            <aside class="side">
+                <div class="navlabel">WORKSPACE</div>
+                <nav class="nav">
+                    <button data-page="home" class="active" onclick="showPage('home')">
+                        <span class="ico">⌂</span>
+                        ダッシュボード
+                    </button>
+                    <button data-page="library" onclick="showPage('library')">
+                        <span class="ico">▤</span>
+                        プロンプト一覧
+                    </button>
+                    <button data-page="tree" onclick="showPage('tree')">
+                        <span class="ico">⑂</span>
+                        派生系統図
+                    </button>
+                    <button data-page="favorites" onclick="showPage('favorites')">
+                        <span class="ico">☆</span>
+                        お気に入り
+                    </button>
+                    <button data-page="data" onclick="showPage('data')">
+                        <span class="ico">▣</span>
+                        データ管理
+                    </button>
+                </nav>
+                <div class="sidebottom">
+                    独立データベース
+                    <br>
+                    <strong>PROMPT_ARCHIVE_DB_V1</strong>
+                    <br>
+                    <span id="dbstatus">接続確認中…</span>
+                </div>
+            </aside>
+            <main id="main"></main>
+        </div>
+    </div>
+    <div class="modalback" id="modalback" onclick="if(event.target===this)closeModal()">
+        <div class="modal" id="modal"></div>
+    </div>
+    <div class="toast" id="toast"></div>
+    <script>
+    'use strict';
+    const DB_NAME = 'PROMPT_ARCHIVE_DB_V1';
+    const DB_VERSION = 1;
+    const STORE = 'prompts';
+    let db = null,
+        prompts = [],
+        currentPage = 'home',
+        editingId = null,
+        draftAssets = [],
+        draftTags = [],
+        selectedParent = '';
+    let detailId = null;
+    const $ = s => document.querySelector(s);
+    const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#39;'
+    }[c]));
+    const uid = () => Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 8);
+    const dateText = t => t ? new Date(t).toLocaleDateString('ja-JP') : '—';
 
-const CATEGORY_GROUPS=[
-{group:'画像・映像制作',items:['画像生成','動画生成','画像編集・修復','キャラクター','ベクター・トレース','デザイン・レイアウト']},
-{group:'文章・言語',items:['文章作成','要約','キャッチコピー','校正','翻訳','文字読み取り・OCR','プロンプト作成']},
-{group:'分析・情報処理',items:['分析・調査','リサーチ','計算・変換ツール','データ整理・表計算','スクリプト・コード作成']},
-{group:'企画・ビジネス',items:['アイディア・ブレインストーミング','企画・構成','マーケティング・広告','資料・プレゼン作成']},
-{group:'その他',items:['その他']}
-];
-function categorySelectOptions(selected){
-return CATEGORY_GROUPS.map(g=>`<optgroup label="${esc(g.group)}">${g.items.map(x=>`<option value="${esc(x)}" ${selected===x?'selected':''}>${esc(x)}</option>`).join('')}</optgroup>`).join('');
-}
-function categoryGroupOf(cat){const g=CATEGORY_GROUPS.find(g=>g.items.includes(cat));return g?g.group:'その他'}
-function openDB(){return new Promise((resolve,reject)=>{const req=indexedDB.open(DB_NAME,DB_VERSION);req.onupgradeneeded=()=>{const d=req.result;if(!d.objectStoreNames.contains(STORE)){const s=d.createObjectStore(STORE,{keyPath:'id'});s.createIndex('updatedAt','updatedAt');s.createIndex('parentId','parentId')}};req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);req.onblocked=()=>reject(new Error('データベースが別のタブで使用中です'))})}
-function tx(mode='readonly'){return db.transaction(STORE,mode).objectStore(STORE)}
-function all(){return new Promise((resolve,reject)=>{const r=tx().getAll();r.onsuccess=()=>resolve(r.result||[]);r.onerror=()=>reject(r.error)})}
-function put(item){return new Promise((resolve,reject)=>{const r=tx('readwrite').put(item);r.onsuccess=()=>resolve();r.onerror=()=>reject(r.error)})}
-function del(id){return new Promise((resolve,reject)=>{const r=tx('readwrite').delete(id);r.onsuccess=()=>resolve();r.onerror=()=>reject(r.error)})}
-async function refresh(){prompts=await all();prompts.sort((a,b)=>(b.updatedAt||0)-(a.updatedAt||0))}
-function toast(s){const el=$('#toast');el.textContent=s;el.classList.add('show');setTimeout(()=>el.classList.remove('show'),2400)}
-function byId(id){return prompts.find(p=>p.id===id)}
-function children(id){return prompts.filter(p=>p.parentId===id)}
-function rootOf(p){let x=p,guard=0;while(x.parentId&&byId(x.parentId)&&guard++<100)x=byId(x.parentId);return x}
-function descendants(id){
-const out=[];
-function walk(pid,depth){
-children(pid).forEach(c=>{out.push({node:c,depth});walk(c.id,depth+1)});
-}
-walk(id,1);
-return out;
-}
-function showPage(page){currentPage=page;detailId=null;document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===page));render()}
-function pageHead(kicker,title,sub,buttons=''){return `<div class="pagehead"><div><div class="eyebrow">${kicker}</div><h1>${title}</h1><div class="sub">${sub}</div></div><div class="actions">${buttons}</div></div>`}
-function card(p){const img=(p.assets||[]).find(a=>a.kind==='result'&&String(a.type||'').startsWith('image/'));return `<article class="card prompt-card" onclick="openDetail('${p.id}')"><div class="thumb">${img?`<img src="${img.data}" alt="">`:'✳'}</div><div class="pbody"><div class="pmeta"><span class="pill ${p.parentId?'':'master'}">${p.parentId?'派生':'メイン'}</span><span class="pill">${esc(p.category||'未分類')}</span>${p.favorite?'<span class="pill favorite">★</span>':''}</div><h3>${esc(p.title)}</h3><p>${esc(p.description||'説明はまだありません')}</p><div class="pfoot"><span>${esc(p.tool||'ツール未設定')}</span><span>${(p.childrenCount||children(p.id).length)} 派生 · ${dateText(p.updatedAt)}</span></div><div style="padding:0 14px 13px"><button class="btn small" onclick="event.stopPropagation();copySavedPrompt('${p.id}')">本文をコピー</button></div></div></article>`}
-function render(){
-if(currentPage==='detail')return renderDetail();
-if(currentPage==='editor')return renderEditor();
-if(currentPage==='data')return renderData();
-if(currentPage==='tree')return renderTree();
-if(currentPage==='library'||currentPage==='favorites')return renderLibrary();
-renderHome();
-}
-function renderHome(){
-$('#main').innerHTML=pageHead('YOUR CREATIVE LIBRARY','ダッシュボード','プロンプトを蓄積し、発想を派生させるワークスペース',`<button class="btn primary" onclick="newPrompt()">＋ 新規プロンプト</button>`)+`<div class="notice">プロンプトを蓄積し、必要なときにコピーして使うための専用ライブラリです。</div><div class="rowbetween" style="margin-bottom:13px"><div><div class="eyebrow">RECENTLY UPDATED</div><strong>最近更新したプロンプト</strong></div><button class="btn small ghost" onclick="showPage('library')">すべて見る →</button></div>${prompts.length?`<div class="cards">${prompts.slice(0,6).map(card).join('')}</div>`:`<div class="empty"><div class="big">✳</div><h3>プロンプトライブラリを作成しましょう</h3><p>最初のメインプロンプトを登録して、ここから派生を増やせます。</p><button class="btn primary" onclick="newPrompt()">最初のプロンプトを登録</button></div>`}`;
-}
-function renderLibrary(){
-let list=currentPage==='favorites'?prompts.filter(p=>p.favorite):prompts;
-$('#main').innerHTML=pageHead(currentPage==='favorites'?'SAVED PROMPTS':'PROMPT LIBRARY',currentPage==='favorites'?'お気に入り':'プロンプト一覧',`${list.length} 件のプロンプト`,`<button class="btn primary" onclick="newPrompt()">＋ 新規登録</button>`)+`<div class="toolbar"><input id="q" class="field search" placeholder="タイトル・本文・タグを検索…" oninput="filterCards()"><select id="cat" onchange="filterCards()"><option value="">すべてのカテゴリー</option>${categorySelectOptions('')}</select><select id="kind" onchange="filterCards()"><option value="">すべての種類</option><option value="master">メイン</option><option value="derived">派生</option></select><select id="sort" onchange="filterCards()"><option value="new">更新が新しい順</option><option value="old">更新が古い順</option><option value="title">タイトル順</option></select></div><div id="cardlist" class="cards">${list.map(card).join('')}</div><div id="noresult" class="empty hidden">該当するプロンプトがありません。</div>`;
-window._libraryBase=currentPage;
-}
-function filterCards(){
-const q=($('#q')?.value||'').toLowerCase(),cat=$('#cat')?.value||'',kind=$('#kind')?.value||'',sort=$('#sort')?.value||'new';
-let a=(window._libraryBase==='favorites'?prompts.filter(p=>p.favorite):prompts).filter(p=>{const hay=[p.title,p.description,p.prompt,p.tool,...(p.tags||[])].join(' ').toLowerCase();return hay.includes(q)&&(!cat||p.category===cat)&&(!kind||(kind==='master'?!p.parentId:!!p.parentId))});
-a.sort((x,y)=>sort==='old'?(x.updatedAt-y.updatedAt):sort==='title'?x.title.localeCompare(y.title,'ja'):y.updatedAt-x.updatedAt);
-$('#cardlist').innerHTML=a.map(card).join('');
-$('#noresult').classList.toggle('hidden',!!a.length);
-$('#cardlist').classList.toggle('hidden',!a.length);
-}
-function openDetail(id){detailId=id;currentPage='detail';document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('active'));render();window.scrollTo(0,0)}
-function renderDerivedTree(rootId){
-const list=descendants(rootId);
-if(!list.length)return `<p class="sideinfo">派生プロンプトはありません。</p>`;
-return `<div class="derivetree">${list.map(({node,depth})=>`<div class="dnode" style="margin-left:${(depth-1)*18}px" onclick="openDetail('${node.id}')"><div><div class="dtitle">${depth>1?'└ ':''}${esc(node.title)}</div><div class="ddesc">${esc(node.description||'説明はまだありません')}</div></div><div class="dmeta"><span class="pillcat">${esc(node.category||'未分類')}</span>${node.favorite?'<span class="pill favorite">★</span>':''}</div></div>`).join('')}</div>`;
-}
-function tokenize(text){
-if(!text)return [];
-const t=String(text).toLowerCase().replace(/[\s\u3000、。,.!！？?・「」『』【】\[\]()（）:：;；\-ー_/]+/g,' ').trim();
-if(!t)return [];
-const tokens=new Set();
-t.split(' ').forEach(w=>{if(w)tokens.add(w)});
-const bigramSource=t.replace(/ /g,'');
-for(let i=0;i<bigramSource.length-1;i++){
-const g=bigramSource.slice(i,i+2);
-if(g.trim())tokens.add(g);
-}
-return [...tokens];
-}
-function weightedTokenSet(p){
-const parts=[];
-for(let i=0;i<3;i++)parts.push(p.title||'');
-for(let i=0;i<2;i++)parts.push((p.tags||[]).join(' '));
-parts.push(p.category||'');
-parts.push(p.tool||'');
-parts.push(p.description||'');
-parts.push(p.prompt||'');
-return new Set(tokenize(parts.join(' ')));
-}
-function jaccard(setA,setB){
-if(!setA.size||!setB.size)return 0;
-let inter=0;
-for(const x of setA){ if(setB.has(x)) inter++; }
-const union=setA.size+setB.size-inter;
-return union? inter/union : 0;
-}
-function similarPrompts(target,limit=5){
-const excludeIds=new Set([target.id]);
-descendants(target.id).forEach(d=>excludeIds.add(d.node.id));
-let anc=target.parentId;
-while(anc){excludeIds.add(anc);anc=byId(anc)?.parentId||''}
-const targetSet=weightedTokenSet(target);
-const scored=prompts.filter(p=>!excludeIds.has(p.id)).map(p=>{
-const score=jaccard(targetSet,weightedTokenSet(p));
-let bonus=0;
-if(p.category&&p.category===target.category)bonus+=0.05;
-if(p.tool&&p.tool===target.tool)bonus+=0.03;
-return {p,score:Math.min(1,score+bonus)};
-}).filter(x=>x.score>0.02);
-scored.sort((a,b)=>b.score-a.score);
-return scored.slice(0,limit);
-}
-function assetDisplay(a){
-const isImage=String(a.type||'').startsWith('image/');
-if(isImage)return `<div class="asset-preview"><img src="${a.data}" alt="" style="max-width:100%;max-height:180px;object-fit:contain;display:block;margin:0 auto 8px"></div>`;
-return '';
-}
-function renderAssetsForDetail(assets){
-if(!assets?.length)return `<p class="sideinfo">登録された資料はありません。</p>`;
-return `<div class="assetgrid">${assets.map(a=>`
+    const CATEGORY_GROUPS = [
+    {
+        group: '画像・映像制作',
+        items: ['画像生成', '動画生成', '画像編集・修復', 'キャラクター', 'ベクター・トレース', 'デザイン・レイアウト']
+    },
+    {
+        group: '文章・言語',
+        items: ['文章作成', '要約', 'キャッチコピー', '校正', '翻訳', '文字読み取り・OCR', 'プロンプト作成']
+    },
+    {
+        group: '分析・情報処理',
+        items: ['分析・調査', 'リサーチ', '計算・変換ツール', 'データ整理・表計算', 'スクリプト・コード作成']
+    },
+    {
+        group: '企画・ビジネス',
+        items: ['アイディア・ブレインストーミング', '企画・構成', 'マーケティング・広告', '資料・プレゼン作成']
+    },
+    {
+        group: 'その他',
+        items: ['その他']
+    }
+    ];
+    function categorySelectOptions(selected) {
+        return CATEGORY_GROUPS.map(g => `<optgroup label="${esc(g.group)}">${g.items.map(x => `<option value="${esc(x)}" ${selected === x ? 'selected' : ''}>${esc(x)}</option>`).join('')}</optgroup>`).join('');
+    }
+    function categoryGroupOf(cat) {
+        const g = CATEGORY_GROUPS.find(g => g.items.includes(cat));
+        return g ? g.group : 'その他'
+    }
+    function openDB() {
+        return new Promise((resolve, reject) => {
+            const req = indexedDB.open(DB_NAME, DB_VERSION);
+            req.onupgradeneeded = () => {
+                const d = req.result;
+                if (!d.objectStoreNames.contains(STORE)) {
+                    const s = d.createObjectStore(STORE, {
+                        keyPath: 'id'
+                    });
+                    s.createIndex('updatedAt', 'updatedAt');
+                    s.createIndex('parentId', 'parentId')
+                }
+            };
+            req.onsuccess = () => resolve(req.result);
+            req.onerror = () => reject(req.error);
+            req.onblocked = () => reject(new Error('データベースが別のタブで使用中です'))
+        })
+    }
+    function tx(mode='readonly') {
+        return db.transaction(STORE, mode).objectStore(STORE)
+    }
+    function all() {
+        return new Promise((resolve, reject) => {
+            const r = tx().getAll();
+            r.onsuccess = () => resolve(r.result || []);
+            r.onerror = () => reject(r.error)
+        })
+    }
+    function put(item) {
+        return new Promise((resolve, reject) => {
+            const r = tx('readwrite').put(item);
+            r.onsuccess = () => resolve();
+            r.onerror = () => reject(r.error)
+        })
+    }
+    function del(id) {
+        return new Promise((resolve, reject) => {
+            const r = tx('readwrite').delete(id);
+            r.onsuccess = () => resolve();
+            r.onerror = () => reject(r.error)
+        })
+    }
+    async function refresh() {
+        prompts = await all();
+        prompts.sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0))
+    }
+    function toast(s) {
+        const el = $('#toast');
+        el.textContent = s;
+        el.classList.add('show');
+        setTimeout(() => el.classList.remove('show'), 2400)
+    }
+    function byId(id) {
+        return prompts.find(p => p.id === id)
+    }
+    function children(id) {
+        return prompts.filter(p => p.parentId === id)
+    }
+    function rootOf(p) {
+        let x = p,
+            guard = 0;
+        while (x.parentId && byId(x.parentId) && guard++ < 100)
+            x = byId(x.parentId);
+        return x
+    }
+    function descendants(id) {
+        const out = [];
+        function walk(pid, depth) {
+            children(pid).forEach(c => {
+                out.push({
+                    node: c,
+                    depth
+                });
+                walk(c.id, depth + 1)
+            });
+        }
+        walk(id, 1);
+        return out;
+    }
+    function showPage(page) {
+        currentPage = page;
+        detailId = null;
+        document.querySelectorAll('.nav button').forEach(b => b.classList.toggle('active', b.dataset.page === page));
+        render()
+    }
+    function pageHead(kicker, title, sub, buttons='') {
+        return `<div class="pagehead"><div><div class="eyebrow">${kicker}</div><h1>${title}</h1><div class="sub">${sub}</div></div><div class="actions">${buttons}</div></div>`
+    }
+    function card(p) {
+        const img = (p.assets || []).find(a => a.kind === 'result' && String(a.type || '').startsWith('image/'));
+        return `<article class="card prompt-card" onclick="openDetail('${p.id}')"><div class="thumb">${img ? `<img src="${img.data}" alt="">` : '✳'}</div><div class="pbody"><div class="pmeta"><span class="pill ${p.parentId ? '' : 'master'}">${p.parentId ? '派生' : 'メイン'}</span><span class="pill">${esc(p.category || '未分類')}</span>${p.favorite ? '<span class="pill favorite">★</span>' : ''}</div><h3>${esc(p.title)}</h3><p>${esc(p.description || '説明はまだありません')}</p><div class="pfoot"><span>${esc(p.tool || 'ツール未設定')}</span><span>${(p.childrenCount || children(p.id).length)} 派生 · ${dateText(p.updatedAt)}</span></div><div style="padding:0 14px 13px"><button class="btn small" onclick="event.stopPropagation();copySavedPrompt('${p.id}')">本文をコピー</button></div></div></article>`
+    }
+    function render() {
+        if (currentPage === 'detail')
+            return renderDetail();
+        if (currentPage === 'editor')
+            return renderEditor();
+        if (currentPage === 'data')
+            return renderData();
+        if (currentPage === 'tree')
+            return renderTree();
+        if (currentPage === 'library' || currentPage === 'favorites')
+            return renderLibrary();
+        renderHome();
+    }
+    function renderHome() {
+        $('#main').innerHTML = pageHead('YOUR CREATIVE LIBRARY', 'ダッシュボード', 'プロンプトを蓄積し、発想を派生させるワークスペース', `<button class="btn primary" onclick="newPrompt()">＋ 新規プロンプト</button>`) + `<div class="notice">プロンプトを蓄積し、必要なときにコピーして使うための専用ライブラリです。</div><div class="rowbetween" style="margin-bottom:13px"><div><div class="eyebrow">RECENTLY UPDATED</div><strong>最近更新したプロンプト</strong></div><button class="btn small ghost" onclick="showPage('library')">すべて見る →</button></div>${prompts.length ? `<div class="cards">${prompts.slice(0, 6).map(card).join('')}</div>` : `<div class="empty"><div class="big">✳</div><h3>プロンプトライブラリを作成しましょう</h3><p>最初のメインプロンプトを登録して、ここから派生を増やせます。</p><button class="btn primary" onclick="newPrompt()">最初のプロンプトを登録</button></div>`}`;
+    }
+    function renderLibrary() {
+        let list = currentPage === 'favorites' ? prompts.filter(p => p.favorite) : prompts;
+        $('#main').innerHTML = pageHead(currentPage === 'favorites' ? 'SAVED PROMPTS' : 'PROMPT LIBRARY', currentPage === 'favorites' ? 'お気に入り' : 'プロンプト一覧', `${list.length} 件のプロンプト`, `<button class="btn primary" onclick="newPrompt()">＋ 新規登録</button>`) + `<div class="toolbar"><input id="q" class="field search" placeholder="タイトル・本文・タグを検索…" oninput="filterCards()"><select id="cat" onchange="filterCards()"><option value="">すべてのカテゴリー</option>${categorySelectOptions('')}</select><select id="kind" onchange="filterCards()"><option value="">すべての種類</option><option value="master">メイン</option><option value="derived">派生</option></select><select id="sort" onchange="filterCards()"><option value="new">更新が新しい順</option><option value="old">更新が古い順</option><option value="title">タイトル順</option></select></div><div id="cardlist" class="cards">${list.map(card).join('')}</div><div id="noresult" class="empty hidden">該当するプロンプトがありません。</div>`;
+        window._libraryBase = currentPage;
+    }
+    function filterCards() {
+        const q = ($('#q')?.value || '').toLowerCase(),
+            cat = $('#cat')?.value || '',
+            kind = $('#kind')?.value || '',
+            sort = $('#sort')?.value || 'new';
+        let a = (window._libraryBase === 'favorites' ? prompts.filter(p => p.favorite) : prompts).filter(p => {
+            const hay = [p.title, p.description, p.prompt, p.tool, ...(p.tags || [])].join(' ').toLowerCase();
+            return hay.includes(q) && (!cat || p.category === cat) && (!kind || (kind === 'master' ? !p.parentId : !!p.parentId))
+        });
+        a.sort((x, y) => sort === 'old' ? (x.updatedAt - y.updatedAt) : sort === 'title' ? x.title.localeCompare(y.title, 'ja') : y.updatedAt - x.updatedAt);
+        $('#cardlist').innerHTML = a.map(card).join('');
+        $('#noresult').classList.toggle('hidden', !!a.length);
+        $('#cardlist').classList.toggle('hidden', !a.length);
+    }
+    function openDetail(id) {
+        detailId = id;
+        currentPage = 'detail';
+        document.querySelectorAll('.nav button').forEach(b => b.classList.remove('active'));
+        render();
+        window.scrollTo(0, 0)
+    }
+    function renderDerivedTree(rootId) {
+        const list = descendants(rootId);
+        if (!list.length)
+            return `<p class="sideinfo">派生プロンプトはありません。</p>`;
+        return `<div class="derivetree">${list.map(({node, depth}) => `<div class="dnode" style="margin-left:${(depth - 1) * 18}px" onclick="openDetail('${node.id}')"><div><div class="dtitle">${depth > 1 ? '└ ' : ''}${esc(node.title)}</div><div class="ddesc">${esc(node.description || '説明はまだありません')}</div></div><div class="dmeta"><span class="pillcat">${esc(node.category || '未分類')}</span>${node.favorite ? '<span class="pill favorite">★</span>' : ''}</div></div>`).join('')}</div>`;
+    }
+    function tokenize(text) {
+        if (!text)
+            return [];
+        const t = String(text).toLowerCase().replace(/[\s\u3000、。,.!！？?・「」『』【】\[\]()（）:：;；\-ー_/]+/g, ' ').trim();
+        if (!t)
+            return [];
+        const tokens = new Set();
+        t.split(' ').forEach(w => {
+            if (w)
+                tokens.add(w)
+        });
+        const bigramSource = t.replace(/ /g, '');
+        for (let i = 0; i < bigramSource.length - 1; i++) {
+            const g = bigramSource.slice(i, i + 2);
+            if (g.trim())
+                tokens.add(g);
+        }
+        return [...tokens];
+    }
+    function weightedTokenSet(p) {
+        const parts = [];
+        for (let i = 0; i < 3; i++)
+            parts.push(p.title || '');
+        for (let i = 0; i < 2; i++)
+            parts.push((p.tags || []).join(' '));
+        parts.push(p.category || '');
+        parts.push(p.tool || '');
+        parts.push(p.description || '');
+        parts.push(p.prompt || '');
+        return new Set(tokenize(parts.join(' ')));
+    }
+    function jaccard(setA, setB) {
+        if (!setA.size || !setB.size)
+            return 0;
+        let inter = 0;
+        for (const x of setA) {
+            if (setB.has(x))
+                inter++;
+        }
+        const union = setA.size + setB.size - inter;
+        return union ? inter / union : 0;
+    }
+    function similarPrompts(target, limit=5) {
+        const excludeIds = new Set([target.id]);
+        descendants(target.id).forEach(d => excludeIds.add(d.node.id));
+        let anc = target.parentId;
+        while (anc) {
+            excludeIds.add(anc);
+            anc = byId(anc)?.parentId || ''
+        }
+        const targetSet = weightedTokenSet(target);
+        const scored = prompts.filter(p => !excludeIds.has(p.id)).map(p => {
+            const score = jaccard(targetSet, weightedTokenSet(p));
+            let bonus = 0;
+            if (p.category && p.category === target.category)
+                bonus += 0.05;
+            if (p.tool && p.tool === target.tool)
+                bonus += 0.03;
+            return {
+                p,
+                score: Math.min(1, score + bonus)
+            };
+        }).filter(x => x.score > 0.02);
+        scored.sort((a, b) => b.score - a.score);
+        return scored.slice(0, limit);
+    }
+    function assetDisplay(a) {
+        const isImage = String(a.type || '').startsWith('image/');
+        if (isImage)
+            return `<div class="asset-preview"><img src="${a.data}" alt="" style="max-width:100%;max-height:180px;object-fit:contain;display:block;margin:0 auto 8px"></div>`;
+        return '';
+    }
+    function renderAssetsForDetail(assets) {
+        if (!assets?.length)
+            return `<p class="sideinfo">登録された資料はありません。</p>`;
+        return `<div class="assetgrid">${assets.map(a => `
 <div class="asset">
-${assetDisplay(a)}
-<div class="assetname">${esc(a.name||a.fileName||'名称未設定')}</div>
-<div class="assetmeta">${esc(a.fileType||a.type||'形式不明')} · ${a.kind==='result'?'生成結果':'参考資料'}</div>
-${a.fileName?`<div class="assetfile">ファイル：${esc(a.fileName)}</div>`:''}
-${a.purpose?`<div class="sideinfo">用途：${esc(a.purpose)}</div>`:''}
-${a.memo?`<div class="sideinfo" style="margin-top:5px;white-space:pre-wrap">メモ：${esc(a.memo)}</div>`:''}
-${a.data&&!String(a.type||'').startsWith('image/')?`<div style="margin-top:8px"><a class="btn small" href="${a.data}" download="${esc(a.fileName||a.name||'資料')}">ファイルを開く／保存</a></div>`:''}
+${
+        assetDisplay(a)}
+<div class="assetname">${esc(a.name || a.fileName || '名称未設定')}</div>
+<div class="assetmeta">${esc(a.fileType || a.type || '形式不明')} · ${a.kind === 'result' ? '生成結果' : '参考資料'}</div>
+${a.fileName ? `<div class="assetfile">ファイル：${esc(a.fileName)}</div>` : ''}
+${a.purpose ? `<div class="sideinfo">用途：${esc(a.purpose)}</div>` : ''}
+${a.memo ? `<div class="sideinfo" style="margin-top:5px;white-space:pre-wrap">メモ：${esc(a.memo)}</div>` : ''}
+${a.data && !String(a.type || '').startsWith('image/') ? `<div style="margin-top:8px"><a class="btn small" href="${a.data}" download="${esc(a.fileName || a.name || '資料')}">ファイルを開く／保存</a></div>` : ''}
 </div>`).join('')}</div>`;
-}
-function renderDetail(){
-const p=byId(detailId);
-if(!p){ currentPage='library'; return renderLibrary(); }
-const root=rootOf(p);
-const sims=similarPrompts(p,5);
-const assets=p.assets||[];
-const refs=assets.filter(a=>a.kind!=='result');
-const results=assets.filter(a=>a.kind==='result');
-$('#main').innerHTML=`
-<div class="breadcrumb"><a onclick="showPage('library')">プロンプト一覧</a> ／ ${p.parentId?`<a onclick="openDetail('${root.id}')">${esc(root.title)}</a> ／ `:''}${esc(p.title)}</div>
-${pageHead(p.parentId?'DERIVED PROMPT':'MASTER PROMPT',esc(p.title),(p.category?`${esc(categoryGroupOf(p.category))} ／ ${esc(p.category)}　·　`:'')+(p.tool?esc(p.tool):'ツール未設定'),
-`<button class="btn" onclick="copySavedPrompt('${p.id}')">本文をコピー</button><button class="btn primary" onclick="openEditor('${p.id}')">編集する</button><button class="btn" onclick="newPrompt('${p.id}')">＋ 派生を作成</button>`)}
+    }
+    function renderDetail() {
+        const p = byId(detailId);
+        if (!p) {
+            currentPage = 'library';
+            return renderLibrary();
+        }
+        const root = rootOf(p);
+        const sims = similarPrompts(p, 5);
+        const assets = p.assets || [];
+        const refs = assets.filter(a => a.kind !== 'result');
+        const results = assets.filter(a => a.kind === 'result');
+        $('#main').innerHTML = `
+<div class="breadcrumb"><a onclick="showPage('library')">プロンプト一覧</a> ／ ${p.parentId ? `<a onclick="openDetail('${root.id}')">${esc(root.title)}</a> ／ ` : ''}${esc(p.title)}</div>
+${pageHead(p.parentId ? 'DERIVED PROMPT' : 'MASTER PROMPT', esc(p.title), (p.category ? `${esc(categoryGroupOf(p.category))} ／ ${esc(p.category)}　·　` : '') + (p.tool ? esc(p.tool) : 'ツール未設定'),
+        `<button class="btn" onclick="copySavedPrompt('${p.id}')">本文をコピー</button><button class="btn primary" onclick="openEditor('${p.id}')">編集する</button><button class="btn" onclick="newPrompt('${p.id}')">＋ 派生を作成</button>`)}
 <div class="detailwrap">
 <div>
 <section class="panel">
 <div class="pmeta" style="margin-bottom:10px">
-<span class="pill ${p.parentId?'':'master'}">${p.parentId?'派生プロンプト':'メインプロンプト'}</span>
-<span class="pill">${esc(p.category||'未分類')}</span>
-${p.favorite?'<span class="pill favorite">★ お気に入り</span>':''}
+<span class="pill ${
+
+
+
+        p.parentId ? '' : 'master'}">${p.parentId ? '派生プロンプト' : 'メインプロンプト'}</span>
+<span class="pill">${esc(p.category || '未分類')}</span>
+${p.favorite ? '<span class="pill favorite">★ お気に入り</span>' : ''}
 </div>
-<p class="sideinfo" style="margin-bottom:10px">${esc(p.description||'説明はまだありません')}</p>
+<p class="sideinfo" style="margin-bottom:10px">${
+        esc(p.description || '説明はまだありません')}</p>
 <h3 style="font-size:12px;margin:0 0 8px">メインプロンプト本文</h3>
-<div class="detailtext">${esc(p.prompt||'')}</div>
-${p.notes?`<div class="divider"></div><h3 style="font-size:12px;margin:0 0 8px">制作メモ</h3><div class="detailtext">${esc(p.notes)}</div>`:''}
-${(p.tags&&p.tags.length)?`<div class="divider"></div><h3 style="font-size:12px;margin:0 0 8px">タグ</h3><div class="chips">${p.tags.map(t=>`<span class="chip">${esc(t)}</span>`).join('')}</div>`:''}
+<div class="detailtext">${
+        esc(p.prompt || '')}</div>
+${p.notes ? `<div class="divider"></div><h3 style="font-size:12px;margin:0 0 8px">制作メモ</h3><div class="detailtext">${esc(p.notes)}</div>` : ''}
+${(p.tags && p.tags.length) ? `<div class="divider"></div><h3 style="font-size:12px;margin:0 0 8px">タグ</h3><div class="chips">${p.tags.map(t => `<span class="chip">${esc(t)}</span>`).join('')}</div>` : ''}
 <div class="divider"></div>
 <h3 style="font-size:12px;margin:0 0 8px">参考資料</h3>
-${renderAssetsForDetail(refs)}
+${
+
+        renderAssetsForDetail(refs)}
 <div class="divider"></div>
 <h3 style="font-size:12px;margin:0 0 8px">生成結果</h3>
-${renderAssetsForDetail(results)}
+${
+
+        renderAssetsForDetail(results)}
 </section>
 <section class="panel">
-<h3 class="sectiontitle">派生プロンプト <span class="cnt">（${descendants(p.id).length} 件・多階層）</span></h3>
+<h3 class="sectiontitle">派生プロンプト <span class="cnt">（${
+
+        descendants(p.id).length} 件・多階層）</span></h3>
 ${renderDerivedTree(p.id)}
 </section>
 <section class="panel">
 <h3 class="sectiontitle">類似プロンプト <span class="cnt">（関連度の高い順・最大5件）</span></h3>
 <p class="hint" style="margin:0 0 12px">タイトル・概要・本文・カテゴリー・タグ・使用ツールの文字列一致から算出した参考指標です。AIによる意味理解による判定ではありません。</p>
-${sims.length? `<div class="simlist">${sims.map(({p:sp,score})=>`
+${
+
+
+
+        sims.length ? `<div class="simlist">${sims.map(({p: sp, score}) => `
 <div class="simcard">
-<div class="simtop" onclick="openDetail('${sp.id}')">
-<div><div class="simtitle">${esc(sp.title)}</div><div class="simdesc">${esc(sp.description||'説明はまだありません')}</div></div>
-<span class="simscore">関連度 ${Math.round(score*100)}%</span>
+<div class="simtop" onclick="openDetail('${
+        sp.id}')">
+<div><div class="simtitle">${esc(sp.title)}</div><div class="simdesc">${esc(sp.description || '説明はまだありません')}</div></div>
+<span class="simscore">関連度 ${Math.round(score * 100)}%</span>
 </div>
-<div class="pmeta" style="margin-top:8px"><span class="pill">${esc(sp.category||'未分類')}</span>${sp.parentId?'<span class="pill">派生</span>':'<span class="pill master">メイン</span>'}</div>
+<div class="pmeta" style="margin-top:8px"><span class="pill">${
+        esc(sp.category || '未分類')}</span>${sp.parentId ? '<span class="pill">派生</span>' : '<span class="pill master">メイン</span>'}</div>
 <div class="simbtns">
-<button class="btn small" onclick="openDetail('${sp.id}')">詳細を見る</button>
+<button class="btn small" onclick="openDetail('${
+        sp.id}')">詳細を見る</button>
 <button class="btn small primary" onclick="newPrompt('${sp.id}')">このプロンプトから派生を作成</button>
 </div>
-</div>`).join('')}</div>` : `<p class="sideinfo">現時点で関連度の高いプロンプトは見つかりませんでした。</p>`}
+</div>`
+        ).join('')}</div>` : `<p class="sideinfo">現時点で関連度の高いプロンプトは見つかりませんでした。</p>`}
 </section>
 </div>
 <aside>
 <section class="panel">
 <h3>系統情報</h3>
 <div class="sideinfo">
-メインプロンプト：<strong>${esc(root.title)}</strong><br>
-${p.parentId?`親プロンプト：<strong>${esc(byId(p.parentId)?.title||'（削除済み）')}</strong><br>`:''}
+メインプロンプト：<strong>${
+
+
+
+
+
+        esc(root.title)}</strong><br>
+${p.parentId ? `親プロンプト：<strong>${esc(byId(p.parentId)?.title || '（削除済み）')}</strong><br>` : ''}
 直接の派生数：<strong>${children(p.id).length}</strong><br>
 全階層の派生数：<strong>${descendants(p.id).length}</strong>
 </div>
@@ -246,160 +1391,435 @@ ${p.parentId?`親プロンプト：<strong>${esc(byId(p.parentId)?.title||'（�
 </section>
 <section class="panel">
 <h3>保存情報</h3>
-<div class="sideinfo">作成日：<strong>${dateText(p.createdAt)}</strong><br>更新日：<strong>${dateText(p.updatedAt)}</strong><br>変更履歴：<strong>${p.versions?.length||0} 件</strong></div>
+<div class="sideinfo">作成日：<strong>${
+
+
+
+
+
+        dateText(p.createdAt)}</strong><br>更新日：<strong>${dateText(p.updatedAt)}</strong><br>変更履歴：<strong>${p.versions?.length || 0} 件</strong></div>
 <div class="divider"></div>
-<button class="btn small danger" style="width:100%" onclick="deletePrompt('${p.id}')">このプロンプトを削除</button>
+<button class="btn small danger" style="width:100%" onclick="deletePrompt('${
+        p.id}')">このプロンプトを削除</button>
 </section>
 </aside>
-</div>`;
-}
-function newPrompt(parentId=''){editingId=null;selectedParent=parentId;draftAssets=[];draftTags=[];window._excludedAutoTags=[];currentPage='editor';render()}
-function openEditor(id){editingId=id;const p=byId(id);selectedParent=p?.parentId||'';draftAssets=(p?.assets||[]).map(a=>({...a}));draftTags=[...(p?.tags||[])];window._excludedAutoTags=[...(p?.excludedAutoTags||[])];currentPage='editor';render()}
-function renderEditor(){
-const p=editingId?byId(editingId):null;
-const parent=p?.parentId||selectedParent;
-const parentPrompt=parent?byId(parent):null;
-$('#main').innerHTML=pageHead(p?'EDIT PROMPT':'NEW PROMPT',p?'プロンプトを編集':'新規プロンプト',p?'内容を編集して保存できます':(parentPrompt?`「${esc(parentPrompt.title)}」からの派生として作成します。内容・資料は引き継がれません。`:'メインプロンプト、または既存プロンプトから派生を作成'))+`<div class="editor"><div><section class="panel"><h3>基本情報</h3><div class="formrow"><label>タイトル *</label><input id="title" class="field" value="${esc(p?.title||'')}" placeholder="例：広告ビジュアル基本構成"></div><div class="formgrid"><div class="formrow"><label>カテゴリー</label><select id="category">${categorySelectOptions(p?.category||'')}</select></div><div class="formrow"><label>使用ツール</label><input id="tool" class="field" value="${esc(p?.tool||'')}" placeholder="例：ChatGPT / Firefly / Midjourney"></div></div><div class="formrow"><label>概要・用途</label><textarea id="description" class="short" placeholder="このプロンプトの目的や特徴">${esc(p?.description||'')}</textarea></div><div class="formrow"><label>タグ（本文から自動付与／不要なタグは × で削除）</label><div class="taginput"><input id="tagnew" class="field" placeholder="タグを入力"><button class="btn" onclick="addTag()">追加</button></div><div id="tagchips" class="chips" style="margin-top:8px">${draftTags.map(tagChip).join('')}</div></div></section>
-<section class="panel"><div class="rowbetween"><h3>メインプロンプト本文</h3><button class="btn small" type="button" onclick="copyPromptText()">本文をコピー</button></div><div class="formrow"><label>メインプロンプト *</label><textarea id="prompt" placeholder="役割・目的・構図・被写体・画風・光・色・品質など">${esc(p?.prompt||'')}</textarea><div class="hint">保存した本文は、コピーしてそのまま生成AIなどで使用できます。</div></div><div class="formrow"><label>制作メモ・生成時の注意</label><textarea id="notes" class="short" placeholder="設定・使用方法、添付資料、注意書きなど">${esc(p?.notes||'')}</textarea></div></section>
-<section class="panel"><div class="rowbetween"><h3>参考資料・生成結果</h3><span class="muted" style="font-size:10px">${draftAssets.length} ファイル</span></div><div class="dropzone" id="dropzone" onclick="$('#assetinput').click()">ファイルをクリックして選択、またはここにドラッグ＆ドロップ<br><span class="hint">画像・PDF・Word・テキストなどを、このプロンプト専用に保存します</span><input id="assetinput" type="file" multiple hidden onchange="addFiles(this.files)"></div><div class="assetgrid" id="assetgrid" style="margin-top:12px">${assetMarkup()}</div></section><div class="actions"><button class="btn primary" onclick="savePrompt()">保存する</button><button class="btn" onclick="${p?`openDetail('${p.id}')`:`showPage('library')`}">キャンセル</button>${p?`<button class="btn danger" onclick="deletePrompt('${p.id}')">削除</button>`:''}</div></div>
-<aside><section class="panel"><h3>プロンプトの系統</h3><div class="formrow"><label>親プロンプト</label><select id="parent"><option value="">なし（メインプロンプト）</option>${prompts.filter(x=>x.id!==p?.id).map(x=>`<option value="${x.id}" ${parent===x.id?'selected':''}>${'　'.repeat(depth(x))}${esc(x.title)}</option>`).join('')}</select><div class="hint">親を指定すると派生プロンプトとして登録されます。親の内容・資料は引き継ぎません。</div></div>${parentPrompt?`<div class="sideinfo">派生元：<strong>${esc(parentPrompt.title)}</strong></div>`:'<div class="sideinfo">親を指定しない場合はメインプロンプトになります。</div>'}<div class="divider"></div><div class="sideinfo">このプロンプトの派生数：<strong>${p?children(p.id).length:0}</strong></div>${p?`<button class="btn small" style="margin-top:10px;width:100%" onclick="newPrompt('${p.id}')">＋ このプロンプトから派生</button>`:''}</section>
-<section class="panel"><h3>保存情報</h3><div class="sideinfo">状態：<strong>ローカル保存</strong><br>作成日：<strong>${dateText(p?.createdAt)}</strong><br>更新日：<strong>${dateText(p?.updatedAt)}</strong><br>バージョン：<strong>${p?.versions?.length||0}</strong></div><div class="divider"></div><label style="font-size:11px"><input type="checkbox" id="favorite" ${p?.favorite?'checked':''}> お気に入りに登録</label></section></aside></div>`;
-const dz=$('#dropzone');
-dz.addEventListener('dragover',e=>{e.preventDefault();dz.classList.add('drag')});
-dz.addEventListener('dragleave',()=>dz.classList.remove('drag'));
-dz.addEventListener('drop',e=>{e.preventDefault();dz.classList.remove('drag');addFiles(e.dataTransfer.files)});
-$('#tagnew').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();addTag()}});
-['title','description','prompt','notes','tool','category'].forEach(id=>{const el=$('#'+id);el?.addEventListener('input',syncAutoTags);el?.addEventListener('change',syncAutoTags)});
-syncAutoTags();
-}
-function depth(p){let n=0,x=p;while(x.parentId&&byId(x.parentId)&&n<20){n++;x=byId(x.parentId)}return n}
-function tagChip(t){return `<span class="chip">${esc(t)} <button style="border:0;background:none;color:#aab;cursor:pointer" onclick="removeTag('${encodeURIComponent(t)}')">×</button></span>`}
+</div>`
 
-const AUTO_TAG_RULES = [
-['文書作成・要約', ['文書作成','文章作成','文章を書く','記事作成','起案','文案','ライティング','ビジネス文書','提案書','報告書','企画書','議事録','要約','summary','summarize']],
-['文書校正・編集', ['校正','校閲','添削','推敲','誤字脱字','文章チェック','proofreading','文章改善','文章編集','リライト','文章構成','文章統合','ファクトチェック']],
-['翻訳・多言語', ['翻訳','translate','translation','英訳','和訳','多言語','英文翻訳','ローカライズ']],
-['文字読み取り・OCR', ['ocr','文字認識','文字読み取り','テキスト抽出','画像内の文字','文字起こし','画像OCR','PDF文字抽出']],
-['情報収集・分析', ['情報収集','情報検索','リサーチ','調査','分析','解析','比較','考察','データ分析','市場調査','競合分析','統計','ファクトチェック','根拠確認','情報整理']],
-['アイデア創出・企画', ['アイディア','アイデア','ブレインストーミング','発想','企画','企画立案','構成案','キャッチコピー','コピーライティング','ネーミング','コンセプト','シナリオ','プロット','マーケティング企画']],
-['企画・構成・シナリオ', ['企画','構成','構成案','シナリオ','ストーリー','プロット','台本','ストーリーボード','コンテンツ設計']],
-['マーケティング・広告', ['マーケティング','広告','販促','ターゲット','訴求','SEO','SNS運用','広告コピー','集客','ブランディング']],
-['ビジネス・経営', ['経営','事業計画','事業戦略','経営分析','KPI','マネジメント','組織運営','市場戦略']],
-['会計・経理', ['会計','経理','帳簿','請求書','見積書','経費精算','財務','決算']],
-['人事・採用', ['人事','採用','求人','面接','人材育成','人事評価','職務経歴書','履歴書']],
-['コミュニケーション支援', ['メール作成','メール返信','問い合わせ対応','顧客対応','接客','FAQ','案内文','連絡文','ビジネスメール','対話','会話','インタビュー','アンケート','ヒアリング','コミュニケーション']],
-['業務改善', ['業務改善','業務効率化','業務プロセス','業務フロー','自動化','作業効率','タスク管理','ワークフロー','マニュアル','手順書','業務分析','DX','生産性向上']],
-['デザイン・レイアウト', ['デザイン','レイアウト','エディトリアル','タイポグラフィ','グラフィックデザイン','広告デザイン','ポスター','チラシ','バナー','ビジュアルデザイン']],
-['DTP・印刷物制作', ['DTP','印刷','入稿','版下','冊子','パンフレット','カタログ','リーフレット','印刷データ','組版','InDesign']],
-['ベクター・トレース', ['ベクター','ベクトル','トレース','illustrator','パス修正','ベクター化','パス編集','アンカーポイント','SVG','AIデータ']],
-['画像生成', ['画像生成','イラスト生成','image generation','midjourney','stable diffusion','gpt image','nano banana','firefly','DALL-E','画像プロンプト']],
-['画像編集・修復', ['画像編集','画像加工','画像修復','レタッチ','背景除去','色補正','画像合成','高画質化','写真修正','画像補正']],
-['動画生成', ['動画生成','video generation','veo','動画制作','アニメーション','motion','image to video','動画プロンプト']],
-['動画編集', ['動画編集','カット編集','字幕','テロップ','トランジション','映像演出','premiere pro','after effects','動画構成']],
-['音声・音楽制作', ['音声生成','音声編集','音声合成','読み上げ','ナレーション','BGM','作曲','効果音','text to speech','TTS']],
-['3D・CG制作', ['3D','CG','モデリング','レンダリング','テクスチャ','3Dプリント','Blender','立体造形']],
-['Adobe・制作ソフト', ['Adobe','Illustrator','Photoshop','InDesign','Premiere Pro','After Effects','Firefly','Lightroom','Acrobat','Creative Cloud']],
-['プロンプト設計・改善', ['プロンプト作成','プロンプト設計','プロンプト改善','prompt engineering','prompt','指示文','プロンプト最適化','メタプロンプト']],
-['プログラミング', ['プログラミング','コード作成','script','スクリプト','javascript','python','html','css','php','sql','API','デバッグ','エラー修正','コードレビュー','プログラム','マクロ','VBA']],
-['Web・アプリ制作', ['web制作','webサイト','ホームページ','アプリ制作','UI','UX','UI/UX','レスポンシブ','Webデザイン','フロントエンド','バックエンド']],
-['データ整理・表計算', ['データ整理','excel','スプレッドシート','csv','表計算','データ集計','データベース','Google Sheets','関数']],
-['計算・変換ツール', ['計算','換算','変換','単位変換','通貨換算','計算ツール','数式','関数','日付計算']],
-['資料・プレゼン作成', ['プレゼン','スライド','資料作成','powerpoint','プレゼンテーション','インフォグラフィック','図解','企画書スライド']],
-['教育・教材作成', ['教材作成','問題作成','学習教材','授業','講義','教育資料','テスト作成','解説','カリキュラム']],
-['意識改革・スキルアップ', ['自己分析','自己理解','自己成長','スキルアップ','学習','教育','研修','思考力','問題解決','意思決定','判断支援','目標設定','振り返り','フィードバック','人材育成']],
-['生活・趣味', ['旅行','観光','旅行計画','料理','レシピ','DIY','生活','趣味','イベント','スケジュール','家事','買い物','日常','暮らし']],
-['その他', ['その他','汎用','相談','質問','アシスタント','専門家','法務','法律','契約書','コンプライアンス','会計','経理','人事','採用','税務']]
-];
-function inferAutoTags(){const text=[$('#title')?.value,$('#description')?.value,$('#prompt')?.value,$('#notes')?.value,$('#tool')?.value].join(' ').toLowerCase();const found=[];for(const [tag,words] of AUTO_TAG_RULES){if(words.some(w=>text.includes(w.toLowerCase())))found.push(tag)}const cat=$('#category')?.value;if(cat&&cat!=='その他'&&!found.includes(cat))found.unshift(cat);return [...new Set(found)]}
-function syncAutoTags(){const excluded=new Set(window._excludedAutoTags||[]);const auto=inferAutoTags().filter(t=>!excluded.has(t));draftTags=[...new Set([...draftTags,...auto])];$('#tagchips').innerHTML=draftTags.map(tagChip).join('')}
-function addTag(){const el=$('#tagnew'),v=el.value.trim();if(v){window._excludedAutoTags=(window._excludedAutoTags||[]).filter(x=>x!==v);if(!draftTags.includes(v))draftTags.push(v);}el.value='';$('#tagchips').innerHTML=draftTags.map(tagChip).join('')}
-function removeTag(t){const value=decodeURIComponent(t);draftTags=draftTags.filter(x=>x!==value);window._excludedAutoTags=[...new Set([...(window._excludedAutoTags||[]),value])];$('#tagchips').innerHTML=draftTags.map(tagChip).join('')}
-function assetMarkup(){
-return draftAssets.map((a,i)=>`
+
+        ;
+    }
+    function newPrompt(parentId='') {
+        editingId = null;
+        selectedParent = parentId;
+        draftAssets = [];
+        draftTags = [];
+        window._excludedAutoTags = [];
+        currentPage = 'editor';
+        render()
+    }
+    function openEditor(id) {
+        editingId = id;
+        const p = byId(id);
+        selectedParent = p?.parentId || '';
+        draftAssets = (p?.assets || []).map(a => ({
+            ...a
+        }));
+        draftTags = [...(p?.tags || [])];
+        window._excludedAutoTags = [...(p?.excludedAutoTags || [])];
+        currentPage = 'editor';
+        render()
+    }
+    function renderEditor() {
+        const p = editingId ? byId(editingId) : null;
+        const parent = p?.parentId || selectedParent;
+        const parentPrompt = parent ? byId(parent) : null;
+        $('#main').innerHTML = pageHead(p ? 'EDIT PROMPT' : 'NEW PROMPT', p ? 'プロンプトを編集' : '新規プロンプト', p ? '内容を編集して保存できます' : (parentPrompt ? `「${esc(parentPrompt.title)}」からの派生として作成します。内容・資料は引き継がれません。` : 'メインプロンプト、または既存プロンプトから派生を作成')) + `<div class="editor"><div><section class="panel"><h3>基本情報</h3><div class="formrow"><label>タイトル *</label><input id="title" class="field" value="${esc(p?.title || '')}" placeholder="例：広告ビジュアル基本構成"></div><div class="formgrid"><div class="formrow"><label>カテゴリー</label><select id="category">${categorySelectOptions(p?.category || '')}</select></div><div class="formrow"><label>使用ツール</label><input id="tool" class="field" value="${esc(p?.tool || '')}" placeholder="例：ChatGPT / Firefly / Midjourney"></div></div><div class="formrow"><label>概要・用途</label><textarea id="description" class="short" placeholder="このプロンプトの目的や特徴">${esc(p?.description || '')}</textarea></div><div class="formrow"><label>タグ（本文から自動付与／不要なタグは × で削除）</label><div class="taginput"><input id="tagnew" class="field" placeholder="タグを入力"><button class="btn" onclick="addTag()">追加</button></div><div id="tagchips" class="chips" style="margin-top:8px">${draftTags.map(tagChip).join('')}</div></div></section>
+<section class="panel"><div class="rowbetween"><h3>メインプロンプト本文</h3><button class="btn small" type="button" onclick="copyPromptText()">本文をコピー</button></div><div class="formrow"><label>メインプロンプト *</label><textarea id="prompt" placeholder="役割・目的・構図・被写体・画風・光・色・品質など">${esc(p?.prompt || '')}</textarea><div class="hint">保存した本文は、コピーしてそのまま生成AIなどで使用できます。</div></div><div class="formrow"><label>制作メモ・生成時の注意</label><textarea id="notes" class="short" placeholder="設定・使用方法、添付資料、注意書きなど">${esc(p?.notes || '')}</textarea></div></section>
+<section class="panel"><div class="rowbetween"><h3>参考資料・生成結果</h3><span class="muted" style="font-size:10px">${draftAssets.length} ファイル</span></div><div class="dropzone" id="dropzone" onclick="$('#assetinput').click()">ファイルをクリックして選択、またはここにドラッグ＆ドロップ<br><span class="hint">画像・PDF・Word・テキストなどを、このプロンプト専用に保存します</span><input id="assetinput" type="file" multiple hidden onchange="addFiles(this.files)"></div><div class="assetgrid" id="assetgrid" style="margin-top:12px">${assetMarkup()}</div></section><div class="actions"><button class="btn primary" onclick="savePrompt()">保存する</button><button class="btn" onclick="${p ? `openDetail('${p.id}')` : `showPage('library')`}">キャンセル</button>${p ? `<button class="btn danger" onclick="deletePrompt('${p.id}')">削除</button>` : ''}</div></div>
+<aside><section class="panel"><h3>プロンプトの系統</h3><div class="formrow"><label>親プロンプト</label><select id="parent"><option value="">なし（メインプロンプト）</option>${prompts.filter(x => x.id!==p?.id).map(x => `<option value="${x.id}" ${parent === x.id ? 'selected' : ''}>${'　'.repeat(depth(x))}${esc(x.title)}</option>`).join('')}</select><div class="hint">親を指定すると派生プロンプトとして登録されます。親の内容・資料は引き継ぎません。</div></div>${parentPrompt ? `<div class="sideinfo">派生元：<strong>${esc(parentPrompt.title)}</strong></div>` : '<div class="sideinfo">親を指定しない場合はメインプロンプトになります。</div>'}<div class="divider"></div><div class="sideinfo">このプロンプトの派生数：<strong>${p ? children(p.id).length : 0}</strong></div>${p ? `<button class="btn small" style="margin-top:10px;width:100%" onclick="newPrompt('${p.id}')">＋ このプロンプトから派生</button>` : ''}</section>
+<section class="panel"><h3>保存情報</h3><div class="sideinfo">状態：<strong>ローカル保存</strong><br>作成日：<strong>${dateText(p?.createdAt)}</strong><br>更新日：<strong>${dateText(p?.updatedAt)}</strong><br>バージョン：<strong>${p?.versions?.length || 0}</strong></div><div class="divider"></div><label style="font-size:11px"><input type="checkbox" id="favorite" ${p?.favorite ? 'checked' : ''}> お気に入りに登録</label></section></aside></div>`;
+        const dz = $('#dropzone');
+        dz.addEventListener('dragover', e => {
+            e.preventDefault();
+            dz.classList.add('drag')
+        });
+        dz.addEventListener('dragleave', () => dz.classList.remove('drag'));
+        dz.addEventListener('drop', e => {
+            e.preventDefault();
+            dz.classList.remove('drag');
+            addFiles(e.dataTransfer.files)
+        });
+        $('#tagnew').addEventListener('keydown', e => {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                addTag()
+            }
+        });
+        ['title', 'description', 'prompt', 'notes', 'tool', 'category'].forEach(id => {
+            const el = $('#' + id);
+            el?.addEventListener('input', syncAutoTags);
+            el?.addEventListener('change', syncAutoTags)
+        });
+        syncAutoTags();
+    }
+    function depth(p) {
+        let n = 0,
+            x = p;
+        while (x.parentId && byId(x.parentId) && n < 20) {
+            n++;
+            x = byId(x.parentId)
+        }
+        return n
+    }
+    function tagChip(t) {
+        return `<span class="chip">${esc(t)} <button style="border:0;background:none;color:#aab;cursor:pointer" onclick="removeTag('${encodeURIComponent(t)}')">×</button></span>`
+    }
+
+    const AUTO_TAG_RULES = [
+    ['文書作成・要約', ['文書作成', '文章作成', '文章を書く', '記事作成', '起案', '文案', 'ライティング', 'ビジネス文書', '提案書', '報告書', '企画書', '議事録', '要約', 'summary', 'summarize']],
+    ['文書校正・編集', ['校正', '校閲', '添削', '推敲', '誤字脱字', '文章チェック', 'proofreading', '文章改善', '文章編集', 'リライト', '文章構成', '文章統合', 'ファクトチェック']],
+    ['翻訳・多言語', ['翻訳', 'translate', 'translation', '英訳', '和訳', '多言語', '英文翻訳', 'ローカライズ']],
+    ['文字読み取り・OCR', ['ocr', '文字認識', '文字読み取り', 'テキスト抽出', '画像内の文字', '文字起こし', '画像OCR', 'PDF文字抽出']],
+    ['情報収集・分析', ['情報収集', '情報検索', 'リサーチ', '調査', '分析', '解析', '比較', '考察', 'データ分析', '市場調査', '競合分析', '統計', 'ファクトチェック', '根拠確認', '情報整理']],
+    ['アイデア創出・企画', ['アイディア', 'アイデア', 'ブレインストーミング', '発想', '企画', '企画立案', '構成案', 'キャッチコピー', 'コピーライティング', 'ネーミング', 'コンセプト', 'シナリオ', 'プロット', 'マーケティング企画']],
+    ['企画・構成・シナリオ', ['企画', '構成', '構成案', 'シナリオ', 'ストーリー', 'プロット', '台本', 'ストーリーボード', 'コンテンツ設計']],
+    ['マーケティング・広告', ['マーケティング', '広告', '販促', 'ターゲット', '訴求', 'SEO', 'SNS運用', '広告コピー', '集客', 'ブランディング']],
+    ['ビジネス・経営', ['経営', '事業計画', '事業戦略', '経営分析', 'KPI', 'マネジメント', '組織運営', '市場戦略']],
+    ['会計・経理', ['会計', '経理', '帳簿', '請求書', '見積書', '経費精算', '財務', '決算']],
+    ['人事・採用', ['人事', '採用', '求人', '面接', '人材育成', '人事評価', '職務経歴書', '履歴書']],
+    ['コミュニケーション支援', ['メール作成', 'メール返信', '問い合わせ対応', '顧客対応', '接客', 'FAQ', '案内文', '連絡文', 'ビジネスメール', '対話', '会話', 'インタビュー', 'アンケート', 'ヒアリング', 'コミュニケーション']],
+    ['業務改善', ['業務改善', '業務効率化', '業務プロセス', '業務フロー', '自動化', '作業効率', 'タスク管理', 'ワークフロー', 'マニュアル', '手順書', '業務分析', 'DX', '生産性向上']],
+    ['デザイン・レイアウト', ['デザイン', 'レイアウト', 'エディトリアル', 'タイポグラフィ', 'グラフィックデザイン', '広告デザイン', 'ポスター', 'チラシ', 'バナー', 'ビジュアルデザイン']],
+    ['DTP・印刷物制作', ['DTP', '印刷', '入稿', '版下', '冊子', 'パンフレット', 'カタログ', 'リーフレット', '印刷データ', '組版', 'InDesign']],
+    ['ベクター・トレース', ['ベクター', 'ベクトル', 'トレース', 'illustrator', 'パス修正', 'ベクター化', 'パス編集', 'アンカーポイント', 'SVG', 'AIデータ']],
+    ['画像生成', ['画像生成', 'イラスト生成', 'image generation', 'midjourney', 'stable diffusion', 'gpt image', 'nano banana', 'firefly', 'DALL-E', '画像プロンプト']],
+    ['画像編集・修復', ['画像編集', '画像加工', '画像修復', 'レタッチ', '背景除去', '色補正', '画像合成', '高画質化', '写真修正', '画像補正']],
+    ['動画生成', ['動画生成', 'video generation', 'veo', '動画制作', 'アニメーション', 'motion', 'image to video', '動画プロンプト']],
+    ['動画編集', ['動画編集', 'カット編集', '字幕', 'テロップ', 'トランジション', '映像演出', 'premiere pro', 'after effects', '動画構成']],
+    ['音声・音楽制作', ['音声生成', '音声編集', '音声合成', '読み上げ', 'ナレーション', 'BGM', '作曲', '効果音', 'text to speech', 'TTS']],
+    ['3D・CG制作', ['3D', 'CG', 'モデリング', 'レンダリング', 'テクスチャ', '3Dプリント', 'Blender', '立体造形']],
+    ['Adobe・制作ソフト', ['Adobe', 'Illustrator', 'Photoshop', 'InDesign', 'Premiere Pro', 'After Effects', 'Firefly', 'Lightroom', 'Acrobat', 'Creative Cloud']],
+    ['プロンプト設計・改善', ['プロンプト作成', 'プロンプト設計', 'プロンプト改善', 'prompt engineering', 'prompt', '指示文', 'プロンプト最適化', 'メタプロンプト']],
+    ['プログラミング', ['プログラミング', 'コード作成', 'script', 'スクリプト', 'javascript', 'python', 'html', 'css', 'php', 'sql', 'API', 'デバッグ', 'エラー修正', 'コードレビュー', 'プログラム', 'マクロ', 'VBA']],
+    ['Web・アプリ制作', ['web制作', 'webサイト', 'ホームページ', 'アプリ制作', 'UI', 'UX', 'UI/UX', 'レスポンシブ', 'Webデザイン', 'フロントエンド', 'バックエンド']],
+    ['データ整理・表計算', ['データ整理', 'excel', 'スプレッドシート', 'csv', '表計算', 'データ集計', 'データベース', 'Google Sheets', '関数']],
+    ['計算・変換ツール', ['計算', '換算', '変換', '単位変換', '通貨換算', '計算ツール', '数式', '関数', '日付計算']],
+    ['資料・プレゼン作成', ['プレゼン', 'スライド', '資料作成', 'powerpoint', 'プレゼンテーション', 'インフォグラフィック', '図解', '企画書スライド']],
+    ['教育・教材作成', ['教材作成', '問題作成', '学習教材', '授業', '講義', '教育資料', 'テスト作成', '解説', 'カリキュラム']],
+    ['意識改革・スキルアップ', ['自己分析', '自己理解', '自己成長', 'スキルアップ', '学習', '教育', '研修', '思考力', '問題解決', '意思決定', '判断支援', '目標設定', '振り返り', 'フィードバック', '人材育成']],
+    ['生活・趣味', ['旅行', '観光', '旅行計画', '料理', 'レシピ', 'DIY', '生活', '趣味', 'イベント', 'スケジュール', '家事', '買い物', '日常', '暮らし']],
+    ['その他', ['その他', '汎用', '相談', '質問', 'アシスタント', '専門家', '法務', '法律', '契約書', 'コンプライアンス', '会計', '経理', '人事', '採用', '税務']]
+    ];
+    function inferAutoTags() {
+        const text = [$('#title')?.value,$('#description')?.value,$('#prompt')?.value,$('#notes')?.value,$('#tool')?.value].join(' ').toLowerCase();
+        const found = [];
+        for (const [tag, words] of AUTO_TAG_RULES) {
+            if (words.some(w => text.includes(w.toLowerCase())))
+                found.push(tag)
+        }
+        const cat=$('#category')?.value;
+        if (cat && cat !== 'その他' && !found.includes(cat))
+            found.unshift(cat);
+        return [...new Set(found)]
+    }
+    function syncAutoTags() {
+        const excluded = new Set(window._excludedAutoTags || []);
+        const auto = inferAutoTags().filter(t => !excluded.has(t));
+        draftTags = [...new Set([...draftTags, ...auto])];
+        $('#tagchips').innerHTML = draftTags.map(tagChip).join('')
+    }
+    function addTag() {
+        const el = $('#tagnew'),
+            v = el.value.trim();
+        if (v) {
+            window._excludedAutoTags = (window._excludedAutoTags || []).filter(x => x !== v);
+            if (!draftTags.includes(v))
+                draftTags.push(v);
+        }
+        el.value = '';
+        $('#tagchips').innerHTML = draftTags.map(tagChip).join('')
+    }
+    function removeTag(t) {
+        const value = decodeURIComponent(t);
+        draftTags = draftTags.filter(x => x !== value);
+        window._excludedAutoTags = [...new Set([...(window._excludedAutoTags || []), value])];
+        $('#tagchips').innerHTML = draftTags.map(tagChip).join('')
+    }
+    function assetMarkup() {
+        return draftAssets.map((a, i) => `
 <div class="asset">
-${String(a.type||'').startsWith('image/')?`<img src="${a.data}" alt="" style="width:100%;max-height:130px;object-fit:contain;display:block;margin-bottom:8px">`:''}
-<div class="assetname">${esc(a.name||'名称未設定')}</div>
-<div class="assetmeta">${esc(a.fileType||a.type||'形式不明')}</div>
-<div class="assetfile">${esc(a.fileName||'')}</div>
-<div class="formrow"><label>資料名</label><input class="field" value="${esc(a.name||'')}" onchange="updateAsset(${i},'name',this.value)"></div>
-<div class="formrow"><label>用途</label><input class="field" value="${esc(a.purpose||'')}" placeholder="例：構図の参考" onchange="updateAsset(${i},'purpose',this.value)"></div>
-<div class="formrow"><label>メモ・補足</label><textarea class="short" placeholder="資料についての補足" onchange="updateAsset(${i},'memo',this.value)">${esc(a.memo||'')}</textarea></div>
-<div class="assetactions"><select onchange="updateAsset(${i},'kind',this.value)"><option value="reference" ${a.kind!=='result'?'selected':''}>参考資料</option><option value="result" ${a.kind==='result'?'selected':''}>生成結果</option></select><button class="btn small danger" onclick="removeAsset(${i})">削除</button></div>
-</div>`).join('');
-}
-function updateAsset(i,key,value){if(draftAssets[i])draftAssets[i][key]=value}
-function addFiles(files){
-[...files].forEach(file=>{
-const reader=new FileReader();
-reader.onload=()=>{
-const ext=file.name.includes('.')?file.name.split('.').pop().toUpperCase():'不明';
-draftAssets.push({id:uid(),name:file.name,fileName:file.name,fileType:file.type||ext,type:file.type||'application/octet-stream',size:file.size,data:reader.result,kind:'reference',purpose:'',memo:''});
-$('#assetgrid').innerHTML=assetMarkup();
-};
-reader.onerror=()=>toast(`「${file.name}」を読み込めませんでした`);
-reader.readAsDataURL(file);
-});
-}
-function removeAsset(i){draftAssets.splice(i,1);$('#assetgrid').innerHTML=assetMarkup()}
-async function copySavedPrompt(id){const p=byId(id);if(!p?.prompt){toast('コピーする本文がありません');return}try{await navigator.clipboard.writeText(p.prompt);toast('「'+p.title+'」をコピーしました')}catch(e){const t=document.createElement('textarea');t.value=p.prompt;document.body.appendChild(t);t.select();document.execCommand('copy');t.remove();toast('「'+p.title+'」をコピーしました')}}
-async function copyPromptText(){const text=$('#prompt')?.value||byId(editingId)?.prompt||'';if(!text){toast('コピーする本文がありません');return}try{await navigator.clipboard.writeText(text);toast('メインプロンプトをコピーしました')}catch(e){const ta=$('#prompt');if(ta){ta.focus();ta.select();document.execCommand('copy');toast('メインプロンプトをコピーしました')}else toast('コピーできませんでした')}}
-async function savePrompt(){
-const title=$('#title').value.trim(),prompt=$('#prompt').value.trim();
-if(!title||!prompt){toast('タイトルとプロンプト本文を入力してください');return}
-const old=editingId?byId(editingId):null,parentId=$('#parent').value||'';
-if(parentId===editingId){toast('自分自身を親には設定できません');return}
-let ancestor=parentId;
-while(ancestor){if(ancestor===editingId){toast('循環する親子関係は設定できません');return}ancestor=byId(ancestor)?.parentId||''}
-syncAutoTags();
-const now=Date.now(),body={title,category:$('#category').value,tool:$('#tool').value.trim(),description:$('#description').value.trim(),prompt,notes:$('#notes').value.trim(),tags:[...draftTags],excludedAutoTags:[...(window._excludedAutoTags||[])],assets:draftAssets.map(a=>({...a})),parentId,favorite:$('#favorite').checked};
-const changed=old&&(old.prompt!==body.prompt||old.title!==body.title);
-const versions=[...(old?.versions||[])];
-if(changed)versions.push({id:uid(),savedAt:now,title:old.title,prompt:old.prompt,notes:old.notes});
-const item={...(old||{}),...body,id:old?.id||uid(),createdAt:old?.createdAt||now,updatedAt:now,versions};
-try{await put(item);await refresh();toast('保存しました');openDetail(item.id)}
-catch(e){console.error(e);toast('保存できませんでした。容量やブラウザ設定を確認してください')}
-}
-async function deletePrompt(id){const p=byId(id);if(!p)return;const kids=children(id);if(!confirm(kids.length?`このプロンプトには${kids.length}件の派生があります。削除すると派生元の関連付けも解除されます。削除しますか？`:'このプロンプトを削除しますか？'))return;for(const c of kids){c.parentId=p.parentId||'';c.updatedAt=Date.now();await put(c)}await del(id);await refresh();toast('削除しました');showPage('library')}
-function renderTree(){const roots=prompts.filter(p=>!p.parentId);$('#main').innerHTML=pageHead('PROMPT RELATIONSHIPS','派生系統図','メインプロンプトから派生したプロンプトのつながりを確認',`<button class="btn primary" onclick="newPrompt()">＋ メインを追加</button>`)+ (prompts.length?`<div class="tree">${roots.map(p=>treeNode(p,0)).join('')}</div>`:`<div class="empty"><div class="big">⑂</div><h3>まだ系統がありません</h3><p>メインプロンプトを登録すると、派生の系統をここで確認できます。</p></div>`)}
-function treeNode(p,d){return `<div>${`<div class="treeitem ${d?'child':''}"><div><div class="tname">${esc(p.title)}</div><div class="tmeta">${p.parentId?'派生プロンプト':'メインプロンプト'} · ${esc(p.category||'未分類')} · ${children(p.id).length} 派生</div></div><div class="actions"><button class="btn small" onclick="openDetail('${p.id}')">詳細</button><button class="btn small" onclick="openEditor('${p.id}')">編集</button><button class="btn small" onclick="newPrompt('${p.id}')">＋派生</button></div></div>`}${children(p.id).map(c=>treeNode(c,d+1)).join('')}</div>`}
-function renderData(){const count=prompts.length,assets=prompts.reduce((n,p)=>n+(p.assets||[]).length,0);$('#main').innerHTML=pageHead('LOCAL DATA CONTROL','データ管理','このアプリ専用の保存データとバックアップを管理')+`<div class="notice">このアプリは PROMPT_ARCHIVE_DB_V1 のみを使用します。ブラウザのデータ消去・端末故障に備え、定期的にバックアップしてください。</div><div class="stats"><div class="stat"><div class="num">${count}</div><div class="lbl">プロンプト件数</div></div><div class="stat"><div class="num">${assets}</div><div class="lbl">保存資料数</div></div><div class="stat"><div class="num">V1</div><div class="lbl">データ形式</div></div><div class="stat"><div class="num">OFF</div><div class="lbl">自動同期</div></div></div><section class="panel"><h3>バックアップを書き出す</h3><p class="sideinfo">プロンプト本文・派生関係・履歴・タグ・資料ファイルを含む専用ファイルを作成します。資料を含むため、ファイル容量が大きくなる場合があります。</p><button class="btn primary" onclick="exportBackup()">.promptarchive を書き出す</button></section><section class="panel"><h3>バックアップを復元</h3><p class="sideinfo">このアプリ専用の .promptarchive ファイルを読み込みます。既存データへの追加、または全置換を選択できます。</p><input type="file" id="backupfile" accept=".promptarchive,.json,application/json" class="field"><div class="actions" style="margin-top:10px"><button class="btn" onclick="importBackup('merge')">既存データに追加</button><button class="btn danger" onclick="importBackup('replace')">全置換して復元</button></div></section><section class="panel"><h3>保存領域の状態</h3><div class="sideinfo">データベース名：<strong>${DB_NAME}</strong><br>保存方式：<strong>IndexedDB</strong><br>同期・外部送信：<strong>なし</strong><br>公開ファイルへのデータ書き込み：<strong>なし</strong></div><button class="btn small" style="margin-top:12px" onclick="checkStorage()">ブラウザの保存容量を確認</button><div id="storageinfo" class="sideinfo" style="margin-top:9px"></div></section><section class="panel"><h3>このアプリのデータを削除</h3><p class="sideinfo">削除対象はこのアプリ専用データベースだけです。実行前にバックアップをおすすめします。</p><button class="btn danger" onclick="clearOwnData()">専用データをすべて削除</button></section>`}
-function downloadBlob(blob,name){const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1500)}
-function exportBackup(){
-try{
-const pack={app:'PROMPT_ARCHIVE',format:'promptarchive',version:1,exportedAt:new Date().toISOString(),prompts};
-const blob=new Blob([JSON.stringify(pack)],{type:'application/json'});
-downloadBlob(blob,'prompt-archive-'+new Date().toISOString().slice(0,10)+'.promptarchive');
-toast('バックアップを書き出しました');
-}catch(e){console.error(e);toast('バックアップを作成できませんでした')}
-}
-async function importBackup(mode){
-const f=$('#backupfile').files[0];
-if(!f){toast('バックアップファイルを選択してください');return}
-try{
-const pack=JSON.parse(await f.text());
-if(pack.app!=='PROMPT_ARCHIVE'||pack.format!=='promptarchive'||!Array.isArray(pack.prompts))throw Error('専用形式ではありません');
-if(pack.version!==1)throw Error('未対応のバックアップバージョンです');
-if(!confirm(mode==='replace'?'現在のデータをすべて置き換えます。よろしいですか？':'バックアップ内のデータを追加します。同じIDは上書きされます。よろしいですか？'))return;
-if(mode==='replace'){const existing=await all();for(const p of existing)await del(p.id)}
-for(const p of pack.prompts){if(!p.id||!p.title||!p.prompt)continue;await put(p)}
-await refresh();toast('復元しました');render()
-}catch(e){alert('復元できませんでした：'+e.message)}
-}
-async function clearOwnData(){if(!confirm('PROMPT ARCHIVE専用データをすべて削除します。この操作は取り消せません。'))return;if(!confirm('本当に削除しますか？'))return;await new Promise((resolve,reject)=>{db.close();const r=indexedDB.deleteDatabase(DB_NAME);r.onsuccess=resolve;r.onerror=()=>reject(r.error)});location.reload()}
-async function checkStorage(){const el=$('#storageinfo');if(navigator.storage?.estimate){const x=await navigator.storage.estimate();el.textContent=`使用量：約${(x.usage/1024/1024).toFixed(1)} MB ／ 推定上限：約${(x.quota/1024/1024).toFixed(0)} MB`}else el.textContent='このブラウザでは容量情報を取得できません'}
-function closeModal(){$('#modalback').classList.remove('show')}
-async function init(){
-try{
-db=await openDB();
-await refresh();
-$('#dbstatus').textContent='専用DB接続済み';
-render()
-}catch(e){
-$('#dbstatus').textContent='DB接続エラー';
-$('#main').innerHTML=`<div class="empty"><h3>データベースを開けません</h3><p>${esc(e.message)}</p></div>`
-}
-}
-init();
-</script>
+${
+        String(a.type || '').startsWith('image/') ? `<img src="${a.data}" alt="" style="width:100%;max-height:130px;object-fit:contain;display:block;margin-bottom:8px">` : ''}
+<div class="assetname">${esc(a.name || '名称未設定')}</div>
+<div class="assetmeta">${esc(a.fileType || a.type || '形式不明')}</div>
+<div class="assetfile">${esc(a.fileName || '')}</div>
+<div class="formrow"><label>資料名</label><input class="field" value="${esc(a.name || '')}" onchange="updateAsset(${i},'name',this.value)"></div>
+<div class="formrow"><label>用途</label><input class="field" value="${esc(a.purpose || '')}" placeholder="例：構図の参考" onchange="updateAsset(${i},'purpose',this.value)"></div>
+<div class="formrow"><label>メモ・補足</label><textarea class="short" placeholder="資料についての補足" onchange="updateAsset(${i},'memo',this.value)">${esc(a.memo || '')}</textarea></div>
+<div class="assetactions"><select onchange="updateAsset(${i},'kind',this.value)"><option value="reference" ${a.kind !== 'result' ? 'selected' : ''}>参考資料</option><option value="result" ${a.kind === 'result' ? 'selected' : ''}>生成結果</option></select><button class="btn small danger" onclick="removeAsset(${i})">削除</button></div>
+</div>`
+        ).join('');
+    }
+    function updateAsset(i, key, value) {
+        if (draftAssets[i])
+            draftAssets[i][key] = value
+    }
+    function addFiles(files) {
+        [...files].forEach(file => {
+            const reader = new FileReader();
+            reader.onload = () => {
+                const ext = file.name.includes('.') ? file.name.split('.').pop().toUpperCase() : '不明';
+                draftAssets.push({
+                    id: uid(),
+                    name: file.name,
+                    fileName: file.name,
+                    fileType: file.type || ext,
+                    type: file.type || 'application/octet-stream',
+                    size: file.size,
+                    data: reader.result,
+                    kind: 'reference',
+                    purpose: '',
+                    memo: ''
+                });
+                $('#assetgrid').innerHTML = assetMarkup();
+            };
+            reader.onerror = () => toast(`「${file.name}」を読み込めませんでした`);
+            reader.readAsDataURL(file);
+        });
+    }
+    function removeAsset(i) {
+        draftAssets.splice(i, 1);
+        $('#assetgrid').innerHTML = assetMarkup()
+    }
+    async function copySavedPrompt(id) {
+        const p = byId(id);
+        if (!p?.prompt) {
+            toast('コピーする本文がありません');
+            return
+        }
+        try {
+            await navigator.clipboard.writeText(p.prompt);
+            toast('「' + p.title + '」をコピーしました')
+        } catch (e) {
+            const t = document.createElement('textarea');
+            t.value = p.prompt;
+            document.body.appendChild(t);
+            t.select();
+            document.execCommand('copy');
+            t.remove();
+            toast('「' + p.title + '」をコピーしました')
+        }
+    }
+    async function copyPromptText() {
+        const text = $('#prompt')?.value||byId(editingId)?.prompt || '';
+        if (!text) {
+            toast('コピーする本文がありません');
+            return
+        }
+        try {
+            await navigator.clipboard.writeText(text);
+            toast('メインプロンプトをコピーしました')
+        } catch (e) {
+            const ta = $('#prompt');
+            if (ta) {
+                ta.focus();
+                ta.select();
+                document.execCommand('copy');
+                toast('メインプロンプトをコピーしました')
+            } else
+                toast('コピーできませんでした')
+        }
+    }
+    async function savePrompt() {
+        const title = $('#title').value.trim(),
+            prompt = $('#prompt').value.trim();
+        if (!title || !prompt) {
+            toast('タイトルとプロンプト本文を入力してください');
+            return
+        }
+        const old = editingId ? byId(editingId) : null,
+            parentId = $('#parent').value || '';
+        if (parentId === editingId) {
+            toast('自分自身を親には設定できません');
+            return
+        }
+        let ancestor = parentId;
+        while (ancestor) {
+            if (ancestor === editingId) {
+                toast('循環する親子関係は設定できません');
+                return
+            }
+            ancestor = byId(ancestor)?.parentId || ''
+        }
+        syncAutoTags();
+        const now = Date.now(),
+            body = {
+                title,
+                category: $('#category').value,
+                tool: $('#tool').value.trim(),
+                description: $('#description').value.trim(),
+                prompt,
+                notes: $('#notes').value.trim(),
+                tags: [...draftTags],
+                excludedAutoTags: [...(window._excludedAutoTags || [])],
+                assets: draftAssets.map(a => ({
+                    ...a
+                })),
+                parentId,
+                favorite: $('#favorite').checked
+            };
+        const changed = old && (old.prompt !== body.prompt || old.title !== body.title);
+        const versions = [...(old?.versions || [])];
+        if (changed)
+            versions.push({
+                id: uid(),
+                savedAt: now,
+                title: old.title,
+                prompt: old.prompt,
+                notes: old.notes
+            });
+        const item = {
+            ...(old || {}),
+            ...body,
+            id: old?.id || uid(),
+            createdAt: old?.createdAt || now,
+            updatedAt: now,
+            versions
+        };
+        try {
+            await put(item);
+            await refresh();
+            toast('保存しました');
+            openDetail(item.id)
+        }
+        catch (e) {
+            console.error(e);
+            toast('保存できませんでした。容量やブラウザ設定を確認してください')
+        }
+    }
+    async function deletePrompt(id) {
+        const p = byId(id);
+        if (!p)
+            return;
+        const kids = children(id);
+        if (!confirm(kids.length ? `このプロンプトには${kids.length}件の派生があります。削除すると派生元の関連付けも解除されます。削除しますか？` : 'このプロンプトを削除しますか？'))
+            return;
+        for (const c of kids) {
+            c.parentId = p.parentId || '';
+            c.updatedAt = Date.now();
+            await put(c)
+        }
+        await del(id);
+        await refresh();
+        toast('削除しました');
+        showPage('library')
+    }
+    function renderTree() {
+        const roots = prompts.filter(p => !p.parentId);
+        $('#main').innerHTML = pageHead('PROMPT RELATIONSHIPS', '派生系統図', 'メインプロンプトから派生したプロンプトのつながりを確認', `<button class="btn primary" onclick="newPrompt()">＋ メインを追加</button>`) + (prompts.length ? `<div class="tree">${roots.map(p => treeNode(p, 0)).join('')}</div>` : `<div class="empty"><div class="big">⑂</div><h3>まだ系統がありません</h3><p>メインプロンプトを登録すると、派生の系統をここで確認できます。</p></div>`)
+    }
+    function treeNode(p, d) {
+        return `<div>${`<div class="treeitem ${d ? 'child' : ''}"><div><div class="tname">${esc(p.title)}</div><div class="tmeta">${p.parentId ? '派生プロンプト' : 'メインプロンプト'} · ${esc(p.category || '未分類')} · ${children(p.id).length} 派生</div></div><div class="actions"><button class="btn small" onclick="openDetail('${p.id}')">詳細</button><button class="btn small" onclick="openEditor('${p.id}')">編集</button><button class="btn small" onclick="newPrompt('${p.id}')">＋派生</button></div></div>`}${children(p.id).map(c => treeNode(c, d + 1)).join('')}</div>`
+    }
+    function renderData() {
+        const count = prompts.length,
+            assets = prompts.reduce((n, p) => n + (p.assets || []).length, 0);
+        $('#main').innerHTML = pageHead('LOCAL DATA CONTROL', 'データ管理', 'このアプリ専用の保存データとバックアップを管理') + `<div class="notice">このアプリは PROMPT_ARCHIVE_DB_V1 のみを使用します。ブラウザのデータ消去・端末故障に備え、定期的にバックアップしてください。</div><div class="stats"><div class="stat"><div class="num">${count}</div><div class="lbl">プロンプト件数</div></div><div class="stat"><div class="num">${assets}</div><div class="lbl">保存資料数</div></div><div class="stat"><div class="num">V1</div><div class="lbl">データ形式</div></div><div class="stat"><div class="num">OFF</div><div class="lbl">自動同期</div></div></div><section class="panel"><h3>バックアップを書き出す</h3><p class="sideinfo">プロンプト本文・派生関係・履歴・タグ・資料ファイルを含む専用ファイルを作成します。資料を含むため、ファイル容量が大きくなる場合があります。</p><button class="btn primary" onclick="exportBackup()">.promptarchive を書き出す</button></section><section class="panel"><h3>バックアップを復元</h3><p class="sideinfo">このアプリ専用の .promptarchive ファイルを読み込みます。既存データへの追加、または全置換を選択できます。</p><input type="file" id="backupfile" accept=".promptarchive,.json,application/json" class="field"><div class="actions" style="margin-top:10px"><button class="btn" onclick="importBackup('merge')">既存データに追加</button><button class="btn danger" onclick="importBackup('replace')">全置換して復元</button></div></section><section class="panel"><h3>保存領域の状態</h3><div class="sideinfo">データベース名：<strong>${DB_NAME}</strong><br>保存方式：<strong>IndexedDB</strong><br>同期・外部送信：<strong>なし</strong><br>公開ファイルへのデータ書き込み：<strong>なし</strong></div><button class="btn small" style="margin-top:12px" onclick="checkStorage()">ブラウザの保存容量を確認</button><div id="storageinfo" class="sideinfo" style="margin-top:9px"></div></section><section class="panel"><h3>このアプリのデータを削除</h3><p class="sideinfo">削除対象はこのアプリ専用データベースだけです。実行前にバックアップをおすすめします。</p><button class="btn danger" onclick="clearOwnData()">専用データをすべて削除</button></section>`
+    }
+    function downloadBlob(blob, name) {
+        const u = URL.createObjectURL(blob),
+            a = document.createElement('a');
+        a.href = u;
+        a.download = name;
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(u), 1500)
+    }
+    function exportBackup() {
+        try {
+            const pack = {
+                app: 'PROMPT_ARCHIVE',
+                format: 'promptarchive',
+                version: 1,
+                exportedAt: new Date().toISOString(),
+                prompts
+            };
+            const blob = new Blob([JSON.stringify(pack)], {
+                type: 'application/json'
+            });
+            downloadBlob(blob, 'prompt-archive-' + new Date().toISOString().slice(0, 10) + '.promptarchive');
+            toast('バックアップを書き出しました');
+        } catch (e) {
+            console.error(e);
+            toast('バックアップを作成できませんでした')
+        }
+    }
+    async function importBackup(mode) {
+        const f = $('#backupfile').files[0];
+        if (!f) {
+            toast('バックアップファイルを選択してください');
+            return
+        }
+        try {
+            const pack = JSON.parse(await f.text());
+            if (pack.app !== 'PROMPT_ARCHIVE' || pack.format !== 'promptarchive' || !Array.isArray(pack.prompts))
+                throw Error('専用形式ではありません');
+            if (pack.version !== 1)
+                throw Error('未対応のバックアップバージョンです');
+            if (!confirm(mode === 'replace' ? '現在のデータをすべて置き換えます。よろしいですか？' : 'バックアップ内のデータを追加します。同じIDは上書きされます。よろしいですか？'))
+                return;
+            if (mode === 'replace') {
+                const existing = await all();
+                for (const p of existing)
+                    await del(p.id)
+            }
+            for (const p of pack.prompts) {
+                if (!p.id || !p.title || !p.prompt)
+                    continue;
+                await put(p)
+            }
+            await refresh();
+            toast('復元しました');
+            render()
+        } catch (e) {
+            alert('復元できませんでした：' + e.message)
+        }
+    }
+    async function clearOwnData() {
+        if (!confirm('PROMPT ARCHIVE専用データをすべて削除します。この操作は取り消せません。'))
+            return;
+        if (!confirm('本当に削除しますか？'))
+            return;
+        await new Promise((resolve, reject) => {
+            db.close();
+            const r = indexedDB.deleteDatabase(DB_NAME);
+            r.onsuccess = resolve;
+            r.onerror = () => reject(r.error)
+        });
+        location.reload()
+    }
+    async function checkStorage() {
+        const el = $('#storageinfo');
+        if(navigator.storage?.estimate) {
+            const x = await navigator.storage.estimate();
+            el.textContent = `使用量：約${(x.usage / 1024 / 1024).toFixed(1)} MB ／ 推定上限：約${(x.quota / 1024 / 1024).toFixed(0)} MB`
+        } else
+            el.textContent = 'このブラウザでは容量情報を取得できません'
+    }
+    function closeModal() {
+        $('#modalback').classList.remove('show')
+    }
+    async function init() {
+        try {
+            db = await openDB();
+            await refresh();
+            $('#dbstatus').textContent = '専用DB接続済み';
+            render()
+        } catch (e) {
+            $('#dbstatus').textContent = 'DB接続エラー';
+            $('#main').innerHTML = `<div class="empty"><h3>データベースを開けません</h3><p>${esc(e.message)}</p></div>`
+        }
+    }
+    init();
+    </script>
 </body>
 </html>
